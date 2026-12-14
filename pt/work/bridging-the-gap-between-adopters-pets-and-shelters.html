@@ -1,0 +1,1310 @@
+<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Mon Dec 14 2026 17:05:18 GMT+0000 (Coordinated Universal Time)  -->
+<html data-wf-page="6b1ac91438e64c1783cc2ce5" data-wf-site="6939db1d16c2b73313bb7fcb" lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>| VMLB | Cases | Conectando adotantes, pets e abrigos um match por vez</title>
+  <meta content="Como criei o Petches, um aplicativo que conecta adotantes, animais de estimação e abrigos, utilizando pesquisa de UX, um sistema de correspondência algorítmica, um CMS para abrigos e um sistema de marca." name="description">
+  <meta content="| VMLB | Cases | Conectando adotantes, pets e abrigos um match por vez" property="og:title">
+  <meta content="Como criei o Petches, um aplicativo que conecta adotantes, animais de estimação e abrigos, utilizando pesquisa de UX, um sistema de correspondência algorítmica, um CMS para abrigos e um sistema de marca." property="og:description">
+  <meta content="https://cdn.prod.website-files.com/6939db1d16c2b73313bb7fcb/6b11fc992d1d124dc8a094d7_page_cover.png" property="og:image">
+  <meta content="| VMLB | Cases | Conectando adotantes, pets e abrigos um match por vez" name="twitter:title">
+  <meta content="Como criei o Petches, um aplicativo que conecta adotantes, animais de estimação e abrigos, utilizando pesquisa de UX, um sistema de correspondência algorítmica, um CMS para abrigos e um sistema de marca." name="twitter:description">
+  <meta property="og:type" content="website">
+  <meta content="summary_large_image" name="twitter:card">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <meta content="Webflow" name="generator">
+  <link href="../../css/normalize.css" rel="stylesheet" type="text/css">
+  <link href="../../css/webflow.css" rel="stylesheet" type="text/css">
+  <link href="../../css/vizmos-sublime-site.webflow.css" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous">
+  <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript"></script>
+  <script type="text/javascript">WebFont.load({  google: {    families: ["Oswald:200,300,400,500,600,700","Instrument Serif:300,400,500,600,700"]  }});</script>
+  <script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script>
+  <link href="../../images/favicon.png" rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
+  <link href="../../images/favicon-dark.png" rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
+  <link href="../../images/favicon-48.png" rel="icon" type="image/png" sizes="48x48">
+  <link href="../../images/webclip-180.png" rel="apple-touch-icon" sizes="180x180">
+  <link href="../../images/webclip-192.png" rel="icon" type="image/png" sizes="192x192">
+  <link href="../../images/webclip.png" rel="icon" type="image/png" sizes="512x512">
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
+  <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+  <script>new Lenis({ autoRaf: true, autoToggle: true, anchors: true, allowNestedScroll: true, naiveDimensions: true, stopInertiaOnNavigate: true })</script>
+  <style>
+/*width*/
+::-webkit-scrollbar {
+width:4px;
+}
+/*track*/
+::-webkit-scrollbar-track {
+background:rgb(13, 13, 13);
+border-style:none;
+border-color:rgb(128, 128, 128);
+}
+/*thumb*/
+::-webkit-scrollbar-thumb {
+background:rgb(35, 35, 35);
+border-width:1px;
+border-style:solid;
+border-color:rgb(69, 69, 69);
+}
+</style>
+</head>
+<body class="body">
+  <div class="webflow-image-lightbox w-embed w-script"><!-- 
+  LIGHTBOX DE IMAGENS PARA WEBFLOW
+  Onde colar: Page Settings > Custom Code > "Before </body> tag"
+  (ou em um elemento Embed no fim da página).
+  Classes com a interação: .project-grid-image e .project-slide-image.
+  Para mudar as classes alvo, altere a constante SELECTOR no script e os
+  seletores :focus-visible no CSS.
+  O código não roda dentro do Designer: teste na versão publicada/staging.
+ -->
+    <style>
+  /* Camada que cobre a tela inteira */
+  .pgl-overlay {
+    --pgl-pad: clamp(2rem, 4vw, 3rem); /* margem de respiro até a borda da tela */
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    box-sizing: border-box;
+    padding: var(--pgl-pad);
+    background: rgba(0, 0, 0, 0.6);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    cursor: zoom-out;
+    opacity: 0;
+    visibility: hidden;
+    /* ao fechar, o visibility só some depois do fade */
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+  }
+  .pgl-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.25s ease;
+  }
+  /* Fallback para navegadores sem backdrop-filter: escurece mais */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .pgl-overlay { background: rgba(0, 0, 0, 0.9); }
+  }
+  /* A imagem preenche a área disponível sem passar dela.
+     O overlay é fixed + inset 0, então tem altura definida e os 100% funcionam. */
+  .pgl-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: contain; /* mantém a proporção, sem cortar nem deformar */
+    transform: scale(0.97);
+    transition: transform 0.25s ease;
+  }
+  .pgl-overlay.is-open .pgl-img {
+    transform: none;
+  }
+  /* Botão de fechar */
+  .pgl-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .pgl-close:focus-visible,
+  .project-grid-image:focus-visible,
+  .project-slide-image:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pgl-overlay,
+    .pgl-img { transition: none; }
+  }
+</style>
+    <script>
+  (function () {
+    // Classes que o Webflow gera a partir de "Project Grid Image" e "Project Slide Image"
+    var SELECTOR = '.project-grid-image, .project-slide-image';
+    function init() {
+      // Cria o overlay uma única vez (não precisa existir no Designer)
+      var overlay = document.createElement('div');
+      overlay.className = 'pgl-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', 'Imagem ampliada');
+      overlay.innerHTML =
+        '<button type="button" class="pgl-close" aria-label="Fechar">&times;</button>' +
+        '<img class="pgl-img" alt="">';
+      document.body.appendChild(overlay);
+      var big = overlay.querySelector('.pgl-img');
+      var closeBtn = overlay.querySelector('.pgl-close');
+      var lastFocus = null;
+      function isOpen() {
+        return overlay.classList.contains('is-open');
+      }
+      function open(img) {
+        lastFocus = document.activeElement;
+        // Copia a imagem clicada (com as versões responsivas do Webflow)
+        big.srcset = img.getAttribute('srcset') || '';
+        big.sizes = '100vw';
+        big.src = img.currentSrc || img.src;
+        big.alt = img.alt || '';
+        // Trava o scroll da página sem deslocar o layout
+        var scrollbar = window.innerWidth - document.documentElement.clientWidth;
+        document.documentElement.style.overflow = 'hidden';
+        if (scrollbar > 0) document.body.style.paddingRight = scrollbar + 'px';
+        overlay.classList.add('is-open');
+        closeBtn.focus({ preventScroll: true });
+      }
+      function close() {
+        overlay.classList.remove('is-open');
+        document.documentElement.style.overflow = '';
+        document.body.style.paddingRight = '';
+        if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+      }
+      // Torna as imagens acessíveis por teclado
+      document.querySelectorAll(SELECTOR).forEach(function (el) {
+        // Dentro de sliders o foco por teclado é do próprio slider (slides ocultos
+        // ficam fora da tela e focar neles faria o slider pular)
+        if (el.closest('.w-slider')) return;
+        if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+      });
+      // Clique em qualquer lugar do overlay fecha
+      overlay.addEventListener('click', close);
+      // Guarda onde o toque/clique começou, para não abrir o lightbox
+      // quando o gesto foi um arrasto (swipe do slider)
+      var startX = 0;
+      var startY = 0;
+      document.addEventListener('pointerdown', function (e) {
+        startX = e.clientX;
+        startY = e.clientY;
+      }, true);
+      // Delegação: funciona com a classe no <img> ou em um div que o contém
+      document.addEventListener('click', function (e) {
+        var trigger = e.target.closest(SELECTOR);
+        if (!trigger || isOpen()) return;
+        // e.detail === 0 indica clique por teclado, que não tem posição
+        var dragged = Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10;
+        if (e.detail !== 0 && dragged) return;
+        var img = trigger.tagName === 'IMG' ? trigger : trigger.querySelector('img');
+        if (!img) return;
+        e.preventDefault();
+        open(img);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (isOpen()) {
+          if (e.key === 'Escape') close();
+          if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus(); }
+          return;
+        }
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches(SELECTOR)) {
+          e.preventDefault();
+          e.target.click();
+        }
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+  </div>
+  <div class="mouse-move-wrapper">
+    <div class="cursor-follower">
+      <div class="cursor-image-wrapper"><img sizes="100vw" srcset="../../images/pointer-p-500.avif 500w, ../../images/pointer-p-800.avif 800w, ../../images/pointer.avif 1368w" alt="" src="../../images/pointer.avif" loading="eager" class="image-7"></div>
+      <div class="cursor-text-wrapper">
+        <div class="cursor-custom_text">EXPAND</div>
+      </div>
+    </div>
+  </div>
+  <div class="locale_fixed_wrapper">
+    <div class="locale_bgblur_wrapper is-en">
+      <a href="#" data-locale="en" class="nav-link is-locale is-current w-inline-block">
+        <div class="globe-lottie is-locale_en" data-w-id="ce696de7-145f-8f9f-ee3a-f27445db868e" data-animation-type="lottie" data-src="https://cdn.prod.website-files.com/675dde8ad6d70cdee263a72a/6762c30637d37e03df18f965_globe.json" data-loop="1" data-direction="1" data-autoplay="1" data-is-ix2-target="0" data-renderer="svg" data-default-duration="0" data-duration="3" data-loading="eager"></div>
+        <div class="nav-link-block is-locale">
+          <div class="nav-text is-thin is-locale">EN</div>
+          <div class="nav-text is-hover is-locale">EN</div>
+        </div>
+      </a>
+    </div>
+    <div class="locale_bgblur_wrapper is-pt">
+      <a href="#" data-locale="pt" class="nav-link is-locale w-inline-block">
+        <div class="globe-lottie is-locale_pt" data-w-id="ce696de7-145f-8f9f-ee3a-f27445db8686" data-animation-type="lottie" data-src="https://cdn.prod.website-files.com/675dde8ad6d70cdee263a72a/6762c30637d37e03df18f965_globe.json" data-loop="1" data-direction="1" data-autoplay="1" data-is-ix2-target="0" data-renderer="svg" data-default-duration="0" data-duration="3" data-loading="eager"></div>
+        <div class="nav-link-block is-locale">
+          <div class="nav-text is-thin is-locale">PT</div>
+          <div class="nav-text is-hover is-locale">PT</div>
+        </div>
+      </a>
+    </div>
+    <div class="code-embed-hidden w-embed w-script">
+      <style>
+  a[data-locale][aria-current="page"] {
+    pointer-events: none;
+    cursor: default;
+    opacity: 50%
+    /* adicione aqui a cor ou opacidade que o botão tinha */
+  }
+</style>
+      <script>
+(function () {
+  // Se a home em português não puder ser /pt, troque aqui (ex.: '/pt/inicio')
+  var PT_HOME = '/pt/home';
+  function init() {
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    var isPT = path === '/pt' || path.indexOf('/pt/') === 0;
+    var current = isPT ? 'pt' : 'en';
+    document.documentElement.lang = isPT ? 'pt-BR' : 'en';
+    // Página equivalente em cada idioma
+    var enPath = isPT
+      ? (path === PT_HOME || path === '/pt' ? '/' : (path.replace(/^\/pt/, '') || '/'))
+      : path;
+    var ptPath = isPT ? path : (path === '/' ? PT_HOME : '/pt' + path);
+    document.querySelectorAll('a[data-locale]').forEach(function (a) {
+      var lang = a.getAttribute('data-locale');
+      var active = lang === current;
+      a.classList.toggle('is-current', active);
+      if (active) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+      a.setAttribute('href', lang === 'pt' ? ptPath : enPath);
+      var lottie = a.querySelector('.globe-lottie, [data-animation-type="lottie"]');
+      if (lottie) lottie.style.setProperty('display', active ? 'block' : 'none', 'important');
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+    </div>
+  </div>
+  <a data-wf--logo--variant="logo-2" href="../../pt/home.html" class="logo-fixed_wrapper w-variant-1767e9c0-d710-88c8-451a-51b7caa5f291 w-inline-block"><img loading="lazy" src="../../images/logotype1.svg" alt="" class="logo w-variant-1767e9c0-d710-88c8-451a-51b7caa5f291"><img loading="lazy" src="../../images/logotype2.svg" alt="" class="logo w-variant-1767e9c0-d710-88c8-451a-51b7caa5f291 is-secondary"></a>
+  <div class="page-wrapper">
+    <div data-animation="default" class="navbar w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba w-nav" data-wf--navbar--variant="double-resume" data-easing2="ease" data-easing="ease" data-collapse="none" role="banner" data-duration="0" id="top">
+      <div class="padding-global is-0">
+        <div class="container-large is-100dvw w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">
+          <div class="w-layout-grid nav-component-grid">
+            <div data-lenis-toggle="" id="w-node-_32a340cc-db54-e7ac-40fb-6a617fcec421-7fcec3e9" class="menu-button w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba w-nav-button">
+              <div class="menu-button-block">
+                <div class="menu-button-wrap">
+                  <div class="menu-line-item w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">
+                    <div class="menu-line top"></div>
+                  </div>
+                  <div class="menu-line-item w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">
+                    <div class="menu-line bottom"></div>
+                  </div>
+                  <div class="nav-link-block">
+                    <div class="nav-text is-thin w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">MENU</div>
+                    <div class="nav-text is-hover w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">MENU</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <a href="../../index.html" id="w-node-_32a340cc-db54-e7ac-40fb-6a617fcec3ed-7fcec3e9" data-w-id="32a340cc-db54-e7ac-40fb-6a617fcec3ed" class="brand-link w-inline-block">
+              <div class="logo-wrap"><img loading="lazy" src="../../images/logo.svg" alt="Logo - Craflow Webflow Template" class="logo"><img loading="lazy" src="../../images/logo.svg" alt="Logo - Craflow Webflow Template" class="alternate-logo">
+                <div class="logotypenav w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">VMLB</div>
+              </div>
+            </a>
+            <div data-w-id="0f8c2374-ae5d-b1d2-18e5-07c5d2bb921a" class="menu-button-mobile-navbar">
+              <div class="nav-menu-float-block is-menu_floating">
+                <div class="nav-text is-menu_float">Home</div>
+                <div class="nav-text is-menu_float_active is-menu_float">Home</div>
+              </div>
+            </div>
+            <nav role="navigation" id="w-node-_32a340cc-db54-e7ac-40fb-6a617fcec3f1-7fcec3e9" class="nav-menu w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba w-nav-menu">
+              <div class="nav-menu-content">
+                <div class="left-nav-menu">
+                  <div class="nav-link-overflow">
+                    <a href="../../pt/home.html" class="nav-link w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba is-left w-inline-block">
+                      <div class="nav-link-block">
+                        <div class="nav-text is-thin w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">Home</div>
+                        <div class="nav-text is-hover w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">Home</div>
+                      </div>
+                    </a>
+                  </div>
+                  <div class="nav-link-overflow">
+                    <a href="../../pt/work.html" class="nav-link w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba w-inline-block">
+                      <div class="nav-link-block">
+                        <div class="nav-text is-thin w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">CASES</div>
+                        <div class="nav-text is-hover w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">CASES</div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </nav>
+            <nav role="navigation" id="w-node-a1e6c7ae-f2ea-cd2e-986d-c4b383f7560d-7fcec3e9" class="nav-menu w-nav-menu">
+              <div class="nav-menu-content">
+                <div class="right-nav-menu">
+                  <div class="nav-link-overflow">
+                    <a href="../../pt/contact.html" class="nav-link w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba is-right w-inline-block">
+                      <div class="nav-link-block">
+                        <div class="nav-text is-thin w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">CONTATO</div>
+                        <div class="nav-text is-hover w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">CONTATO</div>
+                      </div>
+                    </a>
+                  </div>
+                  <div class="nav-link-overflow is-variant w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">
+                    <a href="../../contact.html" class="nav-link w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba is-right is-my_cv_button w-inline-block">
+                      <div class="nav-link-block">
+                        <div class="nav-text">RESUME</div>
+                        <div class="nav-text is-hover w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">RESUME</div>
+                      </div>
+                    </a>
+                    <a href="../../contact.html" data-w-id="993d2a24-8379-24f6-3d41-068172269c63" class="nav-link w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba is-right is-download_cv is-hidden w-inline-block">
+                      <div class="nav-link-block">
+                        <div class="nav-text">English (US)</div>
+                        <div class="nav-text is-hover w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">English (US)</div>
+                      </div>
+                    </a>
+                    <a href="../../contact.html" data-w-id="6579a964-220d-2f25-03bc-705c7d2c651a" class="nav-link w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba is-right is-download_cv is-hidden w-inline-block">
+                      <div class="nav-link-block">
+                        <div class="nav-text">Portuguese (BR)</div>
+                        <div class="nav-text is-hover w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">Portuguese (BR)</div>
+                      </div>
+                    </a>
+                  </div>
+                  <div class="nav-link-overflow">
+                    <a href="../../pt/cv.html" class="nav-link w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba is-right w-inline-block">
+                      <div class="nav-link-block">
+                        <div class="nav-text is-thin w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">CV</div>
+                        <div class="nav-text is-hover w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">CV</div>
+                      </div>
+                    </a>
+                    <link rel="prefetch" href="/pt/cv">
+                  </div>
+                  <div data-hover="true" data-delay="800" data-w-id="8680b11d-db7e-36ab-83b3-0a1d95f259f3" class="dropdown_cv w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba w-dropdown">
+                    <div class="dropdown-toggle w-dropdown-toggle">
+                      <div class="icon w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba w-icon-dropdown-toggle"></div>
+                      <div class="nav-text is-hidden">MY CV</div>
+                      <div href="#" data-w-id="ca12f8bd-e2dd-b7aa-faf2-a949b023cf80" class="nav-link w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba is-right is-dropdown">
+                        <div class="nav-link-block">
+                          <div class="nav-text is-thin w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">CV</div>
+                          <div class="nav-text is-hover w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba is-focused"><br>LANGUAGE<br></div>
+                        </div>
+                      </div>
+                    </div>
+                    <nav class="dropdown-list w-dropdown-list">
+                      <a href="../../documents/43009.json" data-w-id="8680b11d-db7e-36ab-83b3-0a1d95f259fd" target="_blank" class="nav-link w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba is-right is-download_cv w-inline-block">
+                        <div class="nav-link-block">
+                          <div class="nav-text is-small_caps">EN-US</div>
+                          <div class="nav-text is-hover w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba is-small_caps">EN-US</div>
+                        </div>
+                      </a>
+                      <a href="../../images/open-graph-image.avif" data-w-id="8680b11d-db7e-36ab-83b3-0a1d95f25a03" target="_blank" class="nav-link w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba is-right is-download_cv is-bottom w-inline-block">
+                        <div class="nav-link-block">
+                          <div class="nav-text is-small_caps">PT-BR</div>
+                          <div class="nav-text is-hover w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba is-small_caps">PT-BR</div>
+                        </div>
+                      </a>
+                    </nav>
+                  </div>
+                </div>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-animation="default" class="navbar-mobile w-nav" data-easing2="ease" data-easing="ease" data-collapse="none" role="banner" data-no-scroll="1" data-duration="0" id="top">
+      <div class="background-navbar"></div>
+      <div class="w-layout-grid nav-component-grid mobile-only">
+        <div id="w-node-d3c5526b-047e-cee4-3aa9-9095a401848d-cbbec30e" class="navbar-mobile-wrapper">
+          <a href="../../pt/home.html" class="brand-link mobile w-inline-block">
+            <div class="logo-wrap mobile"><img loading="lazy" src="../../images/logotype2.svg" alt="" class="logo is-mobile_nav"></div>
+          </a>
+          <nav data-lenis-toggle="" id="w-node-e8e63f2c-b465-0761-e2c8-7878cbbec318-cbbec30e" class="menu-button-mobile-navbar">
+            <div class="nav-menu-float-block is-menu_floating">
+              <div class="nav-text is-menu_float">MENU</div>
+              <div class="nav-text is-menu_float_active">CLOSE<br></div>
+            </div>
+          </nav>
+        </div>
+        <div class="mobile-menu-panel">
+          <div class="nav-link-overflow">
+            <a href="../../pt/home.html" class="nav-link w-inline-block">
+              <div class="nav-link-block">
+                <div class="nav-text is-thin">Home</div>
+                <div class="nav-text is-hover">Home</div>
+              </div>
+            </a>
+          </div>
+          <div class="nav-link-overflow">
+            <a href="../../pt/work.html" class="nav-link w-inline-block">
+              <div class="nav-link-block">
+                <div class="nav-text is-thin">CASES</div>
+                <div class="nav-text is-hover">CASES</div>
+              </div>
+            </a>
+          </div>
+          <div class="nav-link-overflow">
+            <a href="../../pt/contact.html" class="nav-link w-inline-block">
+              <div class="nav-link-block">
+                <div class="nav-text is-thin">CONTATO</div>
+                <div class="nav-text is-hover">CONTATO</div>
+              </div>
+            </a>
+          </div>
+          <div class="nav-link-overflow">
+            <a href="../../pt/cv.html" class="nav-link w-inline-block">
+              <div class="nav-link-block">
+                <div class="nav-text is-thin">CV</div>
+                <div class="nav-text is-hover">CV</div>
+              </div>
+            </a>
+            <link rel="prefetch" href="/pt/cv">
+          </div>
+          <div data-hover="true" data-delay="800" data-w-id="b8573858-734a-0804-6bbe-21bc1ad7b17f" class="dropdown w-dropdown">
+            <div class="dropdown-toggle-2 w-dropdown-toggle">
+              <div href="#" class="nav-link mobile-34 is-right is-dropdown">
+                <div class="nav-link-block">
+                  <div class="nav-text is-thin">CV</div>
+                  <div class="nav-text mobile-62 is-hover is-focused">LANGUAGE<br></div>
+                </div>
+              </div>
+              <div class="icon mobile-66 w-icon-dropdown-toggle"></div>
+            </div>
+            <nav class="dropdown-list is-background_blur w-dropdown-list">
+              <a href="../../documents/43009.json" data-w-id="bf709be8-9fec-c144-5291-3064736b2ed7" target="_blank" class="nav-link mobile-34 is-right is-download_cv w-inline-block">
+                <div class="nav-link-block is-menu_floating">
+                  <div class="nav-text is-small_caps">PT/BR</div>
+                  <div class="nav-text mobile-62 is-hover is-small_caps">PT/BR</div>
+                </div>
+              </a>
+              <a href="../../documents/43009.json" data-w-id="8cc8da22-8da6-163b-2bdd-581375dda1a4" target="_blank" class="nav-link mobile-34 is-right is-download_cv w-inline-block">
+                <div class="nav-link-block is-menu_floating">
+                  <div class="nav-text is-small_caps">EN/US</div>
+                  <div class="nav-text mobile-62 is-hover is-small_caps">EN/US</div>
+                </div>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+    <main id="TOP" class="main-wrapper">
+      <header class="section-changelog-header">
+        <div class="padding-global">
+          <div class="container-large">
+            <div class="padding-top-header">
+              <div class="square-wrap">
+                <div style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0)" class="square"></div>
+              </div>
+              <div data-w-id="d0ba6df4-9820-08bd-9501-15ec379851e4" class="overflow-wrap">
+                <div class="div-flex-vertical centralizado">
+                  <div class="text-item-horizontal is-project_page_title">
+                    <h2 id="w-node-d0ba6df4-9820-08bd-9501-15ec379851e7-83cc2ce5" class="heading-style-h3 is-project_page_header">Conectando adotantes, pets e abrigos um match por vez</h2>
+                    <div id="w-node-d0ba6df4-9820-08bd-9501-15ec379851e9-83cc2ce5" class="project-title-description-wrapper">
+                      <div class="div-flex-horizontal is-1rem is-project_data">
+                        <div class="tag-text-wrapper">
+                          <div class="text-size-small is-presentation_section">projeto</div>
+                        </div>
+                        <p class="text-size-regular is-project_name">Petches</p>
+                      </div>
+                      <div class="div-flex-horizontal is-1rem is-project_data">
+                        <div class="tag-text-wrapper">
+                          <div class="text-size-small is-presentation_section">escopo</div>
+                        </div>
+                        <div class="text-size-regular is-case_study_subtitle">PRODUCT DESIGN</div>
+                      </div>
+                      <div class="div-flex-horizontal is-1rem is-project_data">
+                        <div class="tag-text-wrapper">
+                          <div class="text-size-small is-presentation_section">setor</div>
+                        </div>
+                        <div class="text-size-regular is-case_study_subtitle">Pet Tech / saas</div>
+                      </div>
+                      <div class="div-flex-horizontal is-1rem is-project_data">
+                        <div class="tag-text-wrapper">
+                          <div class="text-size-small is-presentation_section">ano</div>
+                        </div>
+                        <div class="text-size-regular is-case_study_subtitle">2026</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <section class="section-project-heading">
+        <div class="padding-global is-0">
+          <div class="container-large">
+            <div class="project-heading-wrapper">
+              <div class="project-heading-image-wrapper is-petches">
+                <div class="div-100-copy"><img src="../../images/page_cover-3.avif" loading="eager" sizes="(max-width: 479px) 87vw, (max-width: 767px) 94vw, (max-width: 991px) 95vw, (max-width: 1279px) 94vw, 1034px" srcset="../../images/ded8333f1e0816233da5554e84f80dcb_page_cover-3-p-500.png 500w, ../../images/page_cover-3.avif 2619w" alt="" class="project-heading-image"></div>
+              </div>
+              <div class="project-info-grid-wrapper">
+                <div class="div-100">
+                  <div class="heading-style-h6 text-color-light-grey is-sticky">ERA UMA VEZ...</div>
+                </div>
+                <div id="w-node-d0ba6df4-9820-08bd-9501-15ec37985216-83cc2ce5" class="project-page-stroke-wrapper is-case_info">
+                  <div class="heading-style-h5 is-project_page_desc">uma plataforma criada para aproximar quem quer adotar dos abrigos de animais, com um marketplace para quem procura um pet de um lado e um CMS para abrigos/ONGs do outro.<br><br>Com informação espalhada, processos opacos e um mercado sem padrões de verificação no caminho, o desafio era ajudar adotantes a escolher com segurança e dar aos abrigos as ferramentas para encontrar o lar certo para cada animal, em uma experiência pessoal, transparente e confiável.</div>
+                </div>
+                <div id="w-node-d0ba6df4-9820-08bd-9501-15ec3798521e-83cc2ce5" class="div-100 is-2rem_bot_padding">
+                  <div class="heading-style-h6 text-color-light-grey is-sticky">O QUE FOI FEITO</div>
+                </div>
+                <div id="w-node-d0ba6df4-9820-08bd-9501-15ec37985221-83cc2ce5" class="div-flex-vertical is-left is-1rem">
+                  <div class="div-flex-vertical is--75rem">
+                    <div class="text-size-regular is-case_study_subtitle">• IDENTIDADE DE MARCA E SISTEMA VISUAL</div>
+                    <div class="text-size-regular is-case_study_subtitle">• UX RESEARCH &amp; SÍNTESE</div>
+                    <div class="text-size-regular is-case_study_subtitle is-flexhoriz">• DESIGN DE PRODUTO End-to-end<span class="text-size-tiny">marketplace ADOTANTE + LÓGICA CMS shelter.</span></div>
+                    <div class="text-size-regular is-case_study_subtitle">• Design de interação, workflows e estados</div>
+                    <div class="text-size-regular is-case_study_subtitle is-flexhoriz">• Design system foundations<span class="text-size-tiny">tokens, guia de estilo e biblioteca de componentes E INTERAÇÕES</span></div>
+                    <div class="text-size-regular is-case_study_subtitle">• redação para UX &amp; microcopy</div>
+                  </div>
+                </div>
+                <div id="w-node-d0ba6df4-9820-08bd-9501-15ec3798522f-83cc2ce5" class="div-100">
+                  <div class="heading-style-h6 text-color-light-grey is-sticky">PRINCIPAIS DESAFIOS</div>
+                </div>
+                <div id="w-node-c02b50be-6a04-8228-8137-c81f61f0f0e4-83cc2ce5" class="project-challenges-grid">
+                  <div id="w-node-c02b50be-6a04-8228-8137-c81f61f0f0e5-83cc2ce5" class="div-flex-horizontal is-1rem">
+                    <div class="tag-text-wrapper is-key_challenges">
+                      <div class="text-size-small is-presentation_section">1</div><img src="../../images/img_icon-PRODUCT-dark_gray-2.svg" loading="lazy" alt="" class="key-challenges-icon">
+                    </div>
+                    <div class="text-size-regular is-key_challenges">Como remediar a ansiedade do &quot;será que vai dar certo?&quot; com contexto real e uma comunicação fácil de entender?</div>
+                  </div>
+                  <div id="w-node-c02b50be-6a04-8228-8137-c81f61f0f0ec-83cc2ce5" class="div-flex-horizontal is-1rem">
+                    <div class="tag-text-wrapper is-key_challenges">
+                      <div class="text-size-small is-presentation_section">2</div><img src="../../images/img_icon-PRODUCT-dark_gray-2.svg" loading="lazy" alt="" class="key-challenges-icon">
+                    </div>
+                    <div class="text-size-regular is-key_challenges">É possível construir credibilidade em um mercado com poucos mecanismos de verificação de ONGs e abrigos?</div>
+                  </div>
+                  <div id="w-node-c02b50be-6a04-8228-8137-c81f61f0f0f3-83cc2ce5" class="div-flex-horizontal is-1rem">
+                    <div class="tag-text-wrapper is-key_challenges">
+                      <div class="text-size-small is-presentation_section">3</div><img src="../../images/img_icon-PRODUCT-dark_gray-2.svg" loading="lazy" alt="" class="key-challenges-icon">
+                    </div>
+                    <div class="text-size-regular is-key_challenges">Como o produto pode ajudar a deixar claro o valor das taxas de adoção e o que elas cobrem (vacinas, castração, microchip), para os DOIS lados, adotantes e abrigos?</div>
+                  </div>
+                  <div id="w-node-c02b50be-6a04-8228-8137-c81f61f0f0fa-83cc2ce5" class="div-flex-horizontal is-1rem">
+                    <div class="tag-text-wrapper is-key_challenges">
+                      <div class="text-size-small is-presentation_section">4</div><img src="../../images/img_icon-PRODUCT-dark_gray-2.svg" loading="lazy" alt="" class="key-challenges-icon">
+                    </div>
+                    <div class="text-size-regular is-key_challenges">Como cumprir a GDPR/LGPD na troca de informações sensíveis entre adotantes e abrigos?</div>
+                  </div>
+                </div>
+                <div id="w-node-d0ba6df4-9820-08bd-9501-15ec3798524c-83cc2ce5" class="div-100">
+                  <div class="text-size-large is-project_info is-sticky">key objectives</div>
+                  <div class="heading-style-h6 text-color-light-grey is-sticky">PRINCIPAIS OBJETIVOS</div>
+                </div>
+                <div id="w-node-d0ba6df4-9820-08bd-9501-15ec37985251-83cc2ce5" class="div-flex-vertical is-2rem">
+                  <div class="project-page-stroke-wrapper">
+                    <div class="text-size-large is-project_objectives">Fazer da escolha de um pet uma decisão segura e pessoal, com matching por contexto presente em toda a jornada<br></div>
+                  </div>
+                  <div class="project-page-stroke-wrapper">
+                    <div class="text-size-large is-project_objectives">Reunir em uma só experiência perfis  diferentes de adotantes, de quem decide pela emoção a quem decide pela razão, passando por quem abraça pets de cuidados especiais<br></div>
+                  </div>
+                  <div class="project-page-stroke-wrapper">
+                    <div class="text-size-large is-project_objectives">Padronizar propriedades e atualizações de status para que informações sempre reflitam a realidade<br></div>
+                  </div>
+                  <div class="project-page-stroke-wrapper">
+                    <div class="text-size-large is-project_objectives">Oferecer funcionalidades de verificação, visibilidade e  de CRUD que acolham abrigos e ONGs com diferentes níveis de recursos<br></div>
+                  </div>
+                  <div class="project-page-stroke-wrapper">
+                    <div class="text-size-large is-project_objectives">Entregar um sistema de acompanhamento robusto focado em status de adoção<br></div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-content-grid-wrapper">
+                <div id="w-node-d0ba6df4-9820-08bd-9501-15ec37985263-83cc2ce5" class="project-page-stroke-wrapper is-mid_case">
+                  <div class="text-size-large is-project_info is-white">como pastorear gatos?</div>
+                </div>
+                <div id="w-node-d0ba6df4-9820-08bd-9501-15ec37985266-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">Entendendo onde a adoção trava e como o discovery foi montado para investigar </div>
+                  <div class="text-size-regular is-75ch">Adotar um pet é uma decisão emocional embrulhada em um processo bem prático, e as plataformas que cercam a adoção raramente enxergam os dois lados.<br><br>A missão tinha duas pontas: dar aos abrigos ferramentas para ligar seus animais aos adotantes certos e dar a quem adota a segurança de estar tomando uma decisão importante do jeito certo.<br><br>Anúncios espalhados por sites e redes sociais, saúde e comportamento dos pets mal documentados, candidatos às cegas sobre o andamento do processo e um matching que quase nunca olha para o estilo de vida ou para a casa. No fim, sobram jornadas abandonadas, expectativas desencontradas e devoluções depois da adoção.<br><br>Mas onde exatamente a jornada quebra, e para quem? Para descobrir, o discovery olhou para os dois lados da mesa. Entrevistas e surveys com diferentes perfis de adotantes investigaram como as pessoas buscam, o que querem saber antes de se comprometer e em que ponto a dúvida aparece.<br><br>Em paralelo, uma pesquisa contextual com abrigos acompanhou tarefas do dia a dia, como cadastrar pets e gerir processos de adoção, para entender a realidade operacional por trás de cada anúncio.</div>
+                  <div class="text-size-tiny is-all_caps">Parte dos dados de pesquisa e das personas podem ser fictícias e/ou baseadas em pesquisa secundária.</div>
+                </div>
+                <div id="w-node-d0ba6df4-9820-08bd-9501-15ec37985281-83cc2ce5" class="project-grid-image-wrapper is-diagram">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-precase_assets-1.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 26vw, (max-width: 1439px) 25vw, (max-width: 1919px) 27vw, 480px" srcset="../../images/66c3a4962ed535f5529c1a89b52404c1_dgm-precase_assets-1-p-500.avif 500w, ../../images/66c3a4962ed535f5529c1a89b52404c1_dgm-precase_assets-1-p-800.avif 800w, ../../images/dgm-precase_assets-1.avif 1120w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div id="w-node-d0ba6df4-9820-08bd-9501-15ec37985282-83cc2ce5" class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-precase_assets-2.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 26vw, (max-width: 1439px) 25vw, (max-width: 1919px) 27vw, 480px" srcset="../../images/ed0ab30a50f4929c7548fdd33a13b200_dgm-precase_assets-2-p-500.avif 500w, ../../images/ed0ab30a50f4929c7548fdd33a13b200_dgm-precase_assets-2-p-800.avif 800w, ../../images/dgm-precase_assets-2.avif 1120w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div id="w-node-d0ba6df4-9820-08bd-9501-15ec37985286-83cc2ce5" class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-precase_assets-3.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 1439px) 26vw, (max-width: 1919px) 27vw, 480px" srcset="../../images/9ad031578253b704badb0cbca8c6b86f_dgm-precase_assets-3-p-500.avif 500w, ../../images/9ad031578253b704badb0cbca8c6b86f_dgm-precase_assets-3-p-800.avif 800w, ../../images/dgm-precase_assets-3.avif 1120w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="heading-style-h6 is-project_image_aux-text">MÉTODOS DE PESQUISA PRIMÁRIOS E SECUNDÁRIOS</div>
+                </div>
+                <div id="w-node-_714b03c1-b07d-bcb8-7c95-6e99d00c21d4-83cc2ce5" class="project-grid-fitter is-hidden"></div>
+                <div id="w-node-d0ba6df4-9820-08bd-9501-15ec3798529e-83cc2ce5" class="project-grid-image-wrapper">
+                  <div data-delay="4000" data-animation="slide" class="project-slider w-slider" data-autoplay="false" data-easing="ease-out-quart" data-hide-arrows="true" data-disable-swipe="false" data-autoplay-limit="0" data-nav-spacing="4" data-duration="1000" data-infinite="false">
+                    <div class="w-slider-mask">
+                      <div class="w-slide">
+                        <div class="slider_image_wrapper"><img src="../../images/dgm-precase_assets-4.avif" loading="lazy" sizes="(max-width: 479px) 70vw, (max-width: 767px) 78vw, (max-width: 991px) 59vw, (max-width: 1439px) 56vw, (max-width: 1919px) 60vw, 42vw" srcset="../../images/03827cfa4846733ea854959d3e342e90_dgm-precase_assets-4-p-500.avif 500w, ../../images/03827cfa4846733ea854959d3e342e90_dgm-precase_assets-4-p-800.avif 800w, ../../images/dgm-precase_assets-4.avif 1466w" alt="" class="project-slide-image"></div>
+                      </div>
+                      <div class="w-slide">
+                        <div class="slider_image_wrapper"><img src="../../images/dgm-precase_assets-5.avif" loading="lazy" sizes="(max-width: 479px) 70vw, (max-width: 767px) 78vw, (max-width: 991px) 59vw, (max-width: 1439px) 56vw, (max-width: 1919px) 60vw, 43vw" srcset="../../images/abdd7dbd8362d0e9594d55c81dfafb7d_dgm-precase_assets-5-p-500.avif 500w, ../../images/abdd7dbd8362d0e9594d55c81dfafb7d_dgm-precase_assets-5-p-800.avif 800w, ../../images/dgm-precase_assets-5.avif 1466w" alt="" class="project-slide-image"></div>
+                      </div>
+                      <div class="w-slide">
+                        <div class="slider_image_wrapper"><img src="../../images/dgm-precase_assets-6.avif" loading="lazy" sizes="(max-width: 479px) 70vw, (max-width: 767px) 78vw, (max-width: 991px) 59vw, (max-width: 1439px) 56vw, (max-width: 1919px) 60vw, 44vw" srcset="../../images/c8c15cc0963023caf6ad5639835ca29c_dgm-precase_assets-6-p-500.avif 500w, ../../images/c8c15cc0963023caf6ad5639835ca29c_dgm-precase_assets-6-p-800.avif 800w, ../../images/dgm-precase_assets-6.avif 1466w" alt="" class="project-slide-image"></div>
+                      </div>
+                    </div>
+                    <div class="slider-left_arrow w-slider-arrow-left">
+                      <div class="icon_hide w-icon-slider-left"></div>
+                      <div class="case-arrow _01 w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="currentColor">
+                          <path d="M1.99974 13.0001L1.9996 11.0002L18.1715 11.0002L14.2218 7.05044L15.636 5.63623L22 12.0002L15.636 18.3642L14.2218 16.9499L18.1716 13.0002L1.99974 13.0001Z"></path>
+                        </svg></div>
+                    </div>
+                    <div class="slider-right_arrow w-slider-arrow-right">
+                      <div class="icon_hide w-icon-slider-right"></div>
+                      <div class="case-arrow _02 w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="currentColor">
+                          <path d="M1.99974 13.0001L1.9996 11.0002L18.1715 11.0002L14.2218 7.05044L15.636 5.63623L22 12.0002L15.636 18.3642L14.2218 16.9499L18.1716 13.0002L1.99974 13.0001Z"></path>
+                        </svg></div>
+                    </div>
+                    <div class="project-slider-nav w-slider-nav w-slider-nav-invert"></div>
+                  </div>
+                  <div class="heading-style-h6 is-project_image_aux-text is-slider">DESTAQUES DAS ENTREVISTAS (amostra)<br></div>
+                </div>
+                <div id="w-node-_7694aa92-75b1-4b61-4d83-565c9994eed5-83cc2ce5" class="project-grid-image-wrapper">
+                  <div data-delay="4000" data-animation="slide" class="project-slider w-slider" data-autoplay="false" data-easing="ease-out-quart" data-hide-arrows="true" data-disable-swipe="false" data-autoplay-limit="0" data-nav-spacing="4" data-duration="1000" data-infinite="false">
+                    <div class="w-slider-mask">
+                      <div class="w-slide">
+                        <div class="slider_image_wrapper"><img src="../../images/dgm-precase_assets-7.avif" loading="lazy" sizes="(max-width: 479px) 70vw, (max-width: 767px) 78vw, (max-width: 991px) 59vw, (max-width: 1439px) 56vw, (max-width: 1919px) 60vw, 42vw" srcset="../../images/26a2baacc20560e3869ff1a2b64ac693_dgm-precase_assets-7-p-500.avif 500w, ../../images/26a2baacc20560e3869ff1a2b64ac693_dgm-precase_assets-7-p-800.avif 800w, ../../images/dgm-precase_assets-7.avif 1360w" alt="" class="project-slide-image"></div>
+                      </div>
+                      <div class="w-slide">
+                        <div class="slider_image_wrapper"><img src="../../images/dgm-precase_assets-8.avif" loading="lazy" sizes="(max-width: 479px) 70vw, (max-width: 767px) 78vw, (max-width: 991px) 59vw, (max-width: 1439px) 56vw, (max-width: 1919px) 60vw, 42vw" srcset="../../images/41fffb24dd4d1a29528df7d51348e558_dgm-precase_assets-8-p-500.avif 500w, ../../images/41fffb24dd4d1a29528df7d51348e558_dgm-precase_assets-8-p-800.avif 800w, ../../images/dgm-precase_assets-8.avif 1360w" alt="" class="project-slide-image"></div>
+                      </div>
+                      <div class="w-slide">
+                        <div class="slider_image_wrapper"><img src="../../images/dgm-precase_assets-9.avif" loading="lazy" sizes="(max-width: 479px) 70vw, (max-width: 767px) 78vw, (max-width: 991px) 59vw, (max-width: 1439px) 56vw, (max-width: 1919px) 60vw, 42vw" srcset="../../images/2ffffd2f0040af46d6ccfa04475f20cc_dgm-precase_assets-9-p-500.avif 500w, ../../images/2ffffd2f0040af46d6ccfa04475f20cc_dgm-precase_assets-9-p-800.avif 800w, ../../images/dgm-precase_assets-9.avif 1360w" alt="" class="project-slide-image"></div>
+                      </div>
+                    </div>
+                    <div class="slider-left_arrow w-slider-arrow-left">
+                      <div class="icon_hide w-icon-slider-left"></div>
+                      <div class="case-arrow _01 w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="currentColor">
+                          <path d="M1.99974 13.0001L1.9996 11.0002L18.1715 11.0002L14.2218 7.05044L15.636 5.63623L22 12.0002L15.636 18.3642L14.2218 16.9499L18.1716 13.0002L1.99974 13.0001Z"></path>
+                        </svg></div>
+                    </div>
+                    <div class="slider-right_arrow w-slider-arrow-right">
+                      <div class="icon_hide w-icon-slider-right"></div>
+                      <div class="case-arrow _02 w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="currentColor">
+                          <path d="M1.99974 13.0001L1.9996 11.0002L18.1715 11.0002L14.2218 7.05044L15.636 5.63623L22 12.0002L15.636 18.3642L14.2218 16.9499L18.1716 13.0002L1.99974 13.0001Z"></path>
+                        </svg></div>
+                    </div>
+                    <div class="project-slider-nav w-slider-nav w-slider-nav-invert"></div>
+                  </div>
+                  <div class="heading-style-h6 is-project_image_aux-text is-slider">DESTAQUES DO SURVEY (amostra)<br></div>
+                </div>
+                <div class="project-grid-fitter"></div>
+                <div class="project-grid-fitter"></div>
+                <div id="w-node-d0ba6df4-9820-08bd-9501-15ec3798528a-83cc2ce5" class="project-grid-image-wrapper is-diagram"><img src="../../images/dgm-precase_assets-10.png" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 59vw, (max-width: 1439px) 56vw, (max-width: 1919px) 60vw, 70vw" srcset="../../images/92a1300bca81ef10313d8a512acfca7b_dgm-precase_assets-10-p-500.png 500w, ../../images/92a1300bca81ef10313d8a512acfca7b_dgm-precase_assets-10-p-800.png 800w, ../../images/92a1300bca81ef10313d8a512acfca7b_dgm-precase_assets-10-p-1080.png 1080w, ../../images/92a1300bca81ef10313d8a512acfca7b_dgm-precase_assets-10-p-1600.png 1600w, ../../images/dgm-precase_assets-10.png 2224w" alt="" class="project-grid-image is-max_width-height">
+                  <div class="heading-style-h6 is-project_image_aux-text">INVESTIGAÇÃO CONTEXTUAL COM ABRIGOS - TAREFA 1 DE 5</div>
+                </div>
+                <div class="project-page-stroke-wrapper is-mid_case">
+                  <div class="text-size-large is-project_info is-white">Segurando as duas pontas da guia</div>
+                </div>
+                <div id="w-node-_47880932-80b2-a466-acf4-cc04577e4f78-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">Sintetizando a pesquisa, definindo prioridades e transformando tudo em ideias para dois grupos de usuários conectados</div>
+                  <div class="text-size-regular is-75ch">Quando cada ação de um lado muda a experiência do outro, um anúncio incompleto vira dúvida para quem quer adotar, e uma solicitação mal explicada vira trabalho extra para o abrigo. Definir o problema, então, foi segurar as duas pontas da guia.<br><br>O Affinity Mapping deu forma à pesquisa, agrupando observações soltas em temas que ficaram à vista na mesa até o fim da fase. Os problem statements de usuário colocaram cada tema em palavras, a matriz 2x2 de impacto e frequência ajudou a decidir quais mereciam atenção primeiro.<br><br>Na ideação, perguntas HMW, story mapping e fluxos de usuário transformaram essas prioridades em oportunidades, funcionalidades e jornadas de ponta a ponta.</div>
+                </div>
+                <div id="w-node-_10ab4c1b-3c89-e0f4-aae0-a6763dca5e32-83cc2ce5" class="project-grid-image-wrapper is-diagram">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-precase_assets-11.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 41vw, (max-width: 1439px) 39vw, (max-width: 1919px) 41vw, 480px" srcset="../../images/54347067ef14d1ce701023a038a2932a_dgm-precase_assets-11-p-500.avif 500w, ../../images/54347067ef14d1ce701023a038a2932a_dgm-precase_assets-11-p-800.avif 800w, ../../images/dgm-precase_assets-11.avif 1122w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-precase_assets-12.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 41vw, (max-width: 1439px) 39vw, (max-width: 1919px) 41vw, 480px" srcset="../../images/58bfc4dd4d7609f2c93a12b85541cba5_dgm-precase_assets-12-p-500.avif 500w, ../../images/58bfc4dd4d7609f2c93a12b85541cba5_dgm-precase_assets-12-p-800.avif 800w, ../../images/dgm-precase_assets-12.avif 1122w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="heading-style-h6 is-project_image_aux-text">MÉTODOS DE AFFINITY MAPPING AND UPS (amostras)</div>
+                </div>
+                <div id="w-node-c8c752ff-f8bc-e715-70d8-bfbe841c6bbe-83cc2ce5" class="project-grid-image-wrapper is-diagram"><img src="../../images/dgm-precase_assets-13.2.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 59vw, (max-width: 1439px) 56vw, (max-width: 1919px) 60vw, 64vw" srcset="../../images/75a74ee9d6100170f61eaf2a9cbe3832_dgm-precase_assets-13.2-p-500.avif 500w, ../../images/75a74ee9d6100170f61eaf2a9cbe3832_dgm-precase_assets-13.2-p-800.avif 800w, ../../images/75a74ee9d6100170f61eaf2a9cbe3832_dgm-precase_assets-13.2-p-1080.avif 1080w, ../../images/dgm-precase_assets-13.2.avif 1842w" alt="" class="project-grid-image">
+                  <div class="heading-style-h6 is-project_image_aux-text">HOW MIGHT WE/s (amostra)</div>
+                </div>
+                <div id="w-node-_2bda0187-e551-d227-4189-2858116256d3-83cc2ce5" class="project-grid-image-wrapper">
+                  <div data-delay="4000" data-animation="slide" class="project-slider w-slider" data-autoplay="false" data-easing="ease-out-quart" data-hide-arrows="true" data-disable-swipe="false" data-autoplay-limit="0" data-nav-spacing="4" data-duration="1000" data-infinite="false">
+                    <div class="w-slider-mask">
+                      <div class="w-slide">
+                        <div class="slider_image_wrapper"><img src="../../images/screen-adopter-signup-with-email-1.avif" loading="lazy" sizes="(max-width: 479px) 70vw, (max-width: 767px) 79vw, (max-width: 991px) 82vw, (max-width: 1439px) 80vw, (max-width: 1919px) 83vw, 42vw" srcset="../../images/1e01c45199f7f0599fd2a280cb518871_screen-adopter-signup-with-email-1-p-500.avif 500w, ../../images/1e01c45199f7f0599fd2a280cb518871_screen-adopter-signup-with-email-1-p-800.avif 800w, ../../images/1e01c45199f7f0599fd2a280cb518871_screen-adopter-signup-with-email-1-p-1080.avif 1080w, ../../images/1e01c45199f7f0599fd2a280cb518871_screen-adopter-signup-with-email-1-p-1600.avif 1600w, ../../images/1e01c45199f7f0599fd2a280cb518871_screen-adopter-signup-with-email-1-p-2000.avif 2000w, ../../images/1e01c45199f7f0599fd2a280cb518871_screen-adopter-signup-with-email-1-p-2600.avif 2600w, ../../images/screen-adopter-signup-with-email-1.avif 3216w" alt="" class="project-slide-image"></div>
+                      </div>
+                      <div class="w-slide">
+                        <div class="slider_image_wrapper"><img sizes="(max-width: 479px) 70vw, (max-width: 767px) 79vw, (max-width: 991px) 82vw, (max-width: 1439px) 80vw, (max-width: 1919px) 83vw, 42vw" srcset="../../images/1adbe1cb6d71cda60b50135630f7d557_screen-apply-for-adoption-2-p-500.png 500w, ../../images/1adbe1cb6d71cda60b50135630f7d557_screen-apply-for-adoption-2-p-800.png 800w, ../../images/1adbe1cb6d71cda60b50135630f7d557_screen-apply-for-adoption-2-p-1080.png 1080w, ../../images/screen-apply-for-adoption-2.avif 4489w" alt="" src="../../images/screen-apply-for-adoption-2.avif" loading="lazy" class="project-slide-image"></div>
+                      </div>
+                      <div class="w-slide">
+                        <div class="slider_image_wrapper"><img sizes="(max-width: 479px) 70vw, (max-width: 767px) 78vw, (max-width: 991px) 74vw, (max-width: 1279px) 80vw, (max-width: 1439px) 79vw, (max-width: 1919px) 1094px, 40vw" srcset="../../images/7ae1ed040308a7778f5939ed18b87b4e_screen-pet-matching-questionnaire-3-p-500.avif 500w, ../../images/7ae1ed040308a7778f5939ed18b87b4e_screen-pet-matching-questionnaire-3-p-800.avif 800w, ../../images/7ae1ed040308a7778f5939ed18b87b4e_screen-pet-matching-questionnaire-3-p-1080.avif 1080w, ../../images/7ae1ed040308a7778f5939ed18b87b4e_screen-pet-matching-questionnaire-3-p-1600.avif 1600w, ../../images/7ae1ed040308a7778f5939ed18b87b4e_screen-pet-matching-questionnaire-3-p-2000.avif 2000w, ../../images/7ae1ed040308a7778f5939ed18b87b4e_screen-pet-matching-questionnaire-3-p-2600.avif 2600w, ../../images/7ae1ed040308a7778f5939ed18b87b4e_screen-pet-matching-questionnaire-3-p-3200.avif 3200w, ../../images/screen-pet-matching-questionnaire-3.avif 3914w" alt="" src="../../images/screen-pet-matching-questionnaire-3.avif" loading="lazy" class="project-slide-image"></div>
+                      </div>
+                      <div class="w-slide">
+                        <div class="slider_image_wrapper"><img sizes="(max-width: 479px) 70vw, (max-width: 767px) 79vw, (max-width: 991px) 84vw, (max-width: 1439px) 80vw, (max-width: 1919px) 83vw, 43vw" srcset="../../images/3f9f4657d56af5f4953bcaaebd0b6c1a_screen-adding-pets-to-shelter-db-4-p-500.avif 500w, ../../images/3f9f4657d56af5f4953bcaaebd0b6c1a_screen-adding-pets-to-shelter-db-4-p-800.avif 800w, ../../images/3f9f4657d56af5f4953bcaaebd0b6c1a_screen-adding-pets-to-shelter-db-4-p-1080.avif 1080w, ../../images/3f9f4657d56af5f4953bcaaebd0b6c1a_screen-adding-pets-to-shelter-db-4-p-1600.avif 1600w, ../../images/3f9f4657d56af5f4953bcaaebd0b6c1a_screen-adding-pets-to-shelter-db-4-p-2000.avif 2000w, ../../images/3f9f4657d56af5f4953bcaaebd0b6c1a_screen-adding-pets-to-shelter-db-4-p-2600.avif 2600w, ../../images/3f9f4657d56af5f4953bcaaebd0b6c1a_screen-adding-pets-to-shelter-db-4-p-3200.avif 3200w, ../../images/screen-adding-pets-to-shelter-db-4.avif 4803w" alt="" src="../../images/screen-adding-pets-to-shelter-db-4.avif" loading="lazy" class="project-slide-image"></div>
+                      </div>
+                      <div class="w-slide">
+                        <div class="slider_image_wrapper"><img sizes="(max-width: 479px) 70vw, (max-width: 991px) 79vw, (max-width: 1439px) 80vw, (max-width: 1919px) 78vw, 40vw" srcset="../../images/0b40ce0859d5089324c628a86c31cd8e_screen-manage-applications-5-p-500.avif 500w, ../../images/0b40ce0859d5089324c628a86c31cd8e_screen-manage-applications-5-p-800.avif 800w, ../../images/0b40ce0859d5089324c628a86c31cd8e_screen-manage-applications-5-p-1080.avif 1080w, ../../images/0b40ce0859d5089324c628a86c31cd8e_screen-manage-applications-5-p-1600.avif 1600w, ../../images/0b40ce0859d5089324c628a86c31cd8e_screen-manage-applications-5-p-2000.avif 2000w, ../../images/0b40ce0859d5089324c628a86c31cd8e_screen-manage-applications-5-p-2600.avif 2600w, ../../images/0b40ce0859d5089324c628a86c31cd8e_screen-manage-applications-5-p-3200.avif 3200w, ../../images/screen-manage-applications-5.avif 4150w" alt="" src="../../images/screen-manage-applications-5.avif" loading="lazy" class="project-slide-image"></div>
+                      </div>
+                    </div>
+                    <div class="slider-left_arrow w-slider-arrow-left">
+                      <div class="icon_hide w-icon-slider-left"></div>
+                      <div class="case-arrow _01 w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="currentColor">
+                          <path d="M1.99974 13.0001L1.9996 11.0002L18.1715 11.0002L14.2218 7.05044L15.636 5.63623L22 12.0002L15.636 18.3642L14.2218 16.9499L18.1716 13.0002L1.99974 13.0001Z"></path>
+                        </svg></div>
+                    </div>
+                    <div class="slider-right_arrow w-slider-arrow-right">
+                      <div class="icon_hide w-icon-slider-right"></div>
+                      <div class="case-arrow _02 w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="currentColor">
+                          <path d="M1.99974 13.0001L1.9996 11.0002L18.1715 11.0002L14.2218 7.05044L15.636 5.63623L22 12.0002L15.636 18.3642L14.2218 16.9499L18.1716 13.0002L1.99974 13.0001Z"></path>
+                        </svg></div>
+                    </div>
+                    <div class="project-slider-nav w-slider-nav w-slider-nav-invert"></div>
+                  </div>
+                  <div class="heading-style-h6 is-project_image_aux-text is-slider">USER FLOWS CRÍTICOS (v1.0)<br></div>
+                </div>
+                <div id="w-node-_87775b7c-7f59-8231-54e8-154c908cf67e-83cc2ce5" class="project-page-stroke-wrapper is-mid_case">
+                  <div class="text-size-large is-project_info is-white">Amor à primeira rolagem</div>
+                </div>
+                <div id="w-node-_0b5d7dd5-382c-ba22-6c99-727e8ac106c8-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">Filtrando a busca de quem quer adotar</div>
+                  <div class="text-size-regular is-75ch">O lado de quem adota começa pela tela mais importante: a listagem de pets. Pensada primeiro para o celular, ela tem quatro elementos fazendo o trabalho pesado.<br><br>A localização vem na frente, porque adoção depende de proximidade, e de que adianta o match perfeito morando a três cidades daqui?<br><br>O seletor do modo de visualização permite escolher a riqueza de detalhes da listagem e é detalhe que sempre faz diferença na experiência mobile. Os filtros de raça, idade, comportamento e outros critérios afunilam a lista, enquanto a busca resolve o que os filtros não alcançam: as procuras específicas demais.<br><br>No celular ou no desktop, o rosto dos bichinhos continua no centro das atenções, e os cards seguem uma regra simples: dizer o que a foto não diz. Porte, sexo e idade aparecem por escrito, e detalhes estéticos secundários, como a cor da pelagem, ficam para o perfil do pet.</div>
+                </div>
+                <div id="w-node-d0ba6df4-9820-08bd-9501-15ec3798529a-83cc2ce5" class="project-grid-image-wrapper is-flex_center"><img src="../../images/video-adp-petlisting-scrolling-mobile.avif" loading="eager" alt="" class="project-grid-image is-cornered is-big_corner"></div>
+                <div id="w-node-_203710d9-c178-b2ca-82a5-05f79c41c28c-83cc2ce5" class="project-grid-image-wrapper is-flex_center">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-adp-petlisting-static-01.avif" loading="lazy" sizes="(max-width: 479px) 43vw, (max-width: 767px) 45vw, (max-width: 991px) 21vw, (max-width: 1439px) 20vw, 21vw" srcset="../../images/98b7184a4ef497aefdb1873ff27829a1_screen-adp-petlisting-static-01-p-500.avif 500w, ../../images/screen-adp-petlisting-static-01.avif 880w" alt="" class="project-grid-image"></div>
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-adp-petlisting-02.avif" loading="lazy" sizes="(max-width: 479px) 43vw, (max-width: 767px) 45vw, (max-width: 991px) 21vw, (max-width: 1439px) 20vw, 21vw" srcset="../../images/9fa2d09144025a61753589edbc370d89_screen-adp-petlisting-02-p-500.avif 500w, ../../images/9fa2d09144025a61753589edbc370d89_screen-adp-petlisting-02-p-800.avif 800w, ../../images/screen-adp-petlisting-02.avif 880w" alt="" class="project-grid-image"></div>
+                </div>
+                <div id="w-node-d0ba6df4-9820-08bd-9501-15ec3798529c-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-40rem_max"><img src="../../images/screen-adp-petlisting-desktop.avif" loading="lazy" alt="" class="project-grid-image-long-image"></div>
+                </div>
+                <div id="w-node-afba374c-0d74-6af5-3daa-204ca0ab6ab6-83cc2ce5" class="project-grid-fitter"></div>
+                <div id="w-node-a8f82ecb-0928-fae3-eb4c-57ad0bc4852d-83cc2ce5" class="project-grid-fitter"></div>
+                <div id="w-node-_1eb40bd6-95a4-30cc-1cc7-ba049d21a5df-83cc2ce5" class="project-grid-image-wrapper is-flex_center"><img src="../../images/mockup-adp-petlisting-desktop.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 1439px) 65vw, (max-width: 1919px) 66vw, 70vw" srcset="../../images/ccfb56efcd33dc3353a723ffa60013a5_mockup-adp-petlisting-desktop-p-500.avif 500w, ../../images/ccfb56efcd33dc3353a723ffa60013a5_mockup-adp-petlisting-desktop-p-800.avif 800w, ../../images/ccfb56efcd33dc3353a723ffa60013a5_mockup-adp-petlisting-desktop-p-1080.avif 1080w, ../../images/ccfb56efcd33dc3353a723ffa60013a5_mockup-adp-petlisting-desktop-p-1600.avif 1600w, ../../images/ccfb56efcd33dc3353a723ffa60013a5_mockup-adp-petlisting-desktop-p-2000.avif 2000w, ../../images/ccfb56efcd33dc3353a723ffa60013a5_mockup-adp-petlisting-desktop-p-2600.avif 2600w, ../../images/mockup-adp-petlisting-desktop.avif 3216w" alt="" class="project-grid-image is-max_width-height"></div>
+                <div id="w-node-bfa07b83-8187-6a8b-59b3-b7962f4c5aab-83cc2ce5" class="project-grid-image-wrapper is-diagram">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-adopter_pet_cards.avif" loading="lazy" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="heading-style-h6 is-project_image_aux-text">&quot;PET CARD&quot; DE LISTAGEM - VARIANTES</div>
+                </div>
+                <div class="project-grid-fitter"></div>
+                <div id="w-node-a945d03f-2988-9c57-5738-cc3a126ca5cf-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">Dos filtros rápidos aos matches sugeridos e aos avisos condicionais</div>
+                  <div class="text-size-regular is-75ch">A maioria dos filtros é simples. Espécie, raça, idade e porte funcionam como toggles ou caixas de seleção múltipla, e a busca se afunila com poucos toques.<br><br>O filtro de Behavior(comportamento) é onde o filtro fica pessoal. Depois que o Pet Matching Questionnaire é respondido, o filtro de comportamento libera as opções de filtro mestre &quot;Show only good matches&quot; e &quot;suggested for you&quot;, trazendo o matching para dentro da própria listagem.<br><br>Os filtros de saúde e cuidados (vacinação, castração e microchip) pedem uma lógica mais deliberada, boa parte de quem adota quer ter essas informações logo de cara, mas muitos abrigos só fazem esses procedimentos depois que a adoção é confirmada e as taxas são pagas. Ao escolher ver só pets que já têm esses status, aparece um aviso condicional, para que a pessoa saiba que o filtro pode esconder animais que vão receber tudo isso mais adiante no processo.</div>
+                </div>
+                <div id="w-node-_5a96cf7c-c49f-6643-b270-c4e2bc217763-83cc2ce5" class="project-grid-image-wrapper"><img src="../../images/video-adp-filters-mobile.avif" loading="eager" alt="" class="project-grid-image is-cornered is-big_corner"></div>
+                <div id="w-node-_1909cfb7-cc9d-e5ab-8e6c-5953e8adb34e-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-25rem_max"><img src="../../images/screen-adp-filters-mobile.avif" loading="eager" sizes="(max-width: 479px) 90vw, (max-width: 665px) 92vw, (max-width: 767px) 612px, (max-width: 991px) 39vw, (max-width: 1439px) 386px, 466px" srcset="../../images/screen-adp-filters-mobile-p-500.avif 500w, ../../images/screen-adp-filters-mobile.avif 612w" alt="" class="project-grid-image-long-image"></div>
+                </div>
+                <div id="w-node-_032402f6-baba-cc44-ecbe-909965063cd7-83cc2ce5" class="project-grid-image-wrapper is-flex_center">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-adpf-breed_behavior_filters-mobile-02.avif" loading="eager" sizes="(max-width: 479px) 43vw, (max-width: 767px) 45vw, (max-width: 991px) 21vw, (max-width: 1439px) 20vw, 21vw" srcset="../../images/screen-adpf-breed_behavior_filters-mobile-02-p-500.avif 500w, ../../images/screen-adpf-breed_behavior_filters-mobile-02.avif 816w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-adpf-breed_behavior_filters-mobile-01.avif" loading="eager" sizes="(max-width: 479px) 43vw, (max-width: 767px) 45vw, (max-width: 991px) 21vw, (max-width: 1439px) 20vw, 21vw" srcset="../../images/screen-adpf-breed_behavior_filters-mobile-01-p-500.avif 500w, ../../images/screen-adpf-breed_behavior_filters-mobile-01.avif 816w" alt="" class="project-grid-image is-max_width-height"></div>
+                </div>
+                <div id="w-node-cff56c39-33e8-7789-1f86-6a66c2e0febc-83cc2ce5" class="project-grid-image-wrapper is-diagram">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgmvideo-adp-condit_filter-mobile.avif" loading="eager" alt="" class="project-grid-image"></div>
+                  <div class="heading-style-h6 is-project_image_aux-text">AVISO CONDICIONAL DO FILTRO DE &quot;HEALTH &amp; CARE&quot;</div>
+                </div>
+                <div class="project-grid-fitter"></div>
+                <div id="w-node-e8cf88d7-d33d-104b-f8b5-a881f69a63cb-83cc2ce5" class="project-page-stroke-wrapper is-mid_case">
+                  <div class="text-size-large is-project_info is-white">Deu match!</div>
+                </div>
+                <div id="w-node-_15eccd61-c757-49fa-5112-63b310dd2710-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">Transformando algumas respostas em matches personalizados</div>
+                  <div class="text-size-regular is-75ch">O Pet Matching Questionnaire é um parente próximo da solicitação de adoção. Adotantes contam como é o lugar onde moram, sua rotina, o tempo para brincar e a experiência com pets, e as respostas ficam salvas de forma permanente no perfil, para ninguém precisar responder duas vezes.<br><br>O questionário é muito incentivado, mas sempre opcional, e o valor dele vem em três camadas, por ordem de importância. <br><br>Primeiro, ele libera o filtro mestre de bons matches, que traz sugestões personalizadas para dentro da listagem. Em seguida, dá aos abrigos mais contexto sobre as preferências e a intenção de quem se candidata, influenciando de leve a pontuação de match. Por fim, agiliza a solicitação de adoção, já que as respostas guardadas entram nela automaticamente.<br></div>
+                </div>
+                <div id="w-node-_5216852a-4d71-dc37-488a-254208c8d3e2-83cc2ce5" class="project-grid-image-wrapper is-flex_center">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/video-adp-PMQ_cta-mobile.avif" loading="lazy" alt="" class="project-grid-image is-max_width-height is-cornered"></div>
+                </div>
+                <div id="w-node-efe3c9bf-466a-55f4-e225-5a6148d1f774-83cc2ce5" class="project-grid-image-wrapper is-flex_center">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-adp-PMQ-lp-mobile.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 1279px) 43vw, (max-width: 1439px) 42vw, (max-width: 1919px) 41vw, 480px" srcset="../../images/screen-adp-PMQ-lp-mobile-p-500.avif 500w, ../../images/screen-adp-PMQ-lp-mobile.avif 880w" alt="" class="project-grid-image is-max_width-height"></div>
+                </div>
+                <div id="w-node-_2485d112-ec9e-af17-8e10-2343e24c9b5e-83cc2ce5" class="project-grid-image-wrapper is-flex_center"><img src="../../images/screen-adp-PMQ-lp-desktop.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 991px) 44vw, (max-width: 1279px) 43vw, (max-width: 1439px) 42vw, (max-width: 1919px) 43vw, 47vw" srcset="../../images/screen-adp-PMQ-lp-desktop-p-500.avif 500w, ../../images/screen-adp-PMQ-lp-desktop-p-800.avif 800w, ../../images/screen-adp-PMQ-lp-desktop-p-1080.avif 1080w, ../../images/screen-adp-PMQ-lp-desktop-p-1600.avif 1600w, ../../images/screen-adp-PMQ-lp-desktop-p-2000.avif 2000w, ../../images/screen-adp-PMQ-lp-desktop.avif 2592w" alt="" class="project-grid-image is-max_width-height"></div>
+                <div id="w-node-e199cd5b-11db-4372-ddfc-8d95c95d8054-83cc2ce5" class="project-grid-image-wrapper is-flex_center"><img src="../../images/screen-adp-PMQ-flow-desktop-02.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 991px) 44vw, (max-width: 1279px) 43vw, (max-width: 1439px) 42vw, (max-width: 1919px) 43vw, 46vw" srcset="../../images/screen-adp-PMQ-flow-desktop-02-p-500.avif 500w, ../../images/screen-adp-PMQ-flow-desktop-02-p-800.avif 800w, ../../images/screen-adp-PMQ-flow-desktop-02-p-1080.avif 1080w, ../../images/screen-adp-PMQ-flow-desktop-02-p-1600.avif 1600w, ../../images/screen-adp-PMQ-flow-desktop-02-p-2000.avif 2000w, ../../images/screen-adp-PMQ-flow-desktop-02.avif 2592w" alt="" class="project-grid-image is-max_width-height"></div>
+                <div id="w-node-_571d7425-4fc7-7efd-6e56-1056181d76d7-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-adp-PMQ-flow-desktop-03.avif" loading="lazy" alt="" class="project-grid-image is-max_width-height"></div>
+                </div>
+                <div id="w-node-_2a01a730-a06a-dc20-d52a-2d9aef3755de-83cc2ce5" class="project-grid-image-wrapper is-flex_center"><img src="../../images/screen-adp-PMQ-flow-desktop-01.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 991px) 44vw, (max-width: 1279px) 43vw, (max-width: 1439px) 42vw, (max-width: 1919px) 43vw, 45vw" srcset="../../images/screen-adp-PMQ-flow-desktop-01-p-500.avif 500w, ../../images/screen-adp-PMQ-flow-desktop-01-p-800.avif 800w, ../../images/screen-adp-PMQ-flow-desktop-01-p-1080.avif 1080w, ../../images/screen-adp-PMQ-flow-desktop-01-p-1600.avif 1600w, ../../images/screen-adp-PMQ-flow-desktop-01-p-2000.avif 2000w, ../../images/screen-adp-PMQ-flow-desktop-01.avif 2592w" alt="" class="project-grid-image is-max_width-height"></div>
+                <div id="w-node-_645d11bd-1ef2-8a38-f2f9-d04f6f1fa667-83cc2ce5" class="project-page-stroke-wrapper is-mid_case">
+                  <div class="text-size-large is-project_info is-white">&quot;Oi, eu sou o Gepetê!&quot;</div>
+                </div>
+                <div id="w-node-_12abf692-d1f7-179a-3c15-cfa96d1fd21c-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">Colocando a personalidade antes de especificações para criar conexão no perfil do pet</div>
+                  <div class="text-size-regular is-75ch">O perfil do pet é a página de produto da plataforma, mas com diferenças importantes. Aqui, o maior &quot;risco emocional&quot; de uma plataforma de adoção é parecer um catálogo de compras, e um perfil que diz &quot;Porte médio, 3 anos, vacinado, castrado&quot; informa bem, mas ninguém se apaixona por uma ficha técnica.<br><br>A arquitetura de informação segue uma ordem simples: primeiro a história, depois os detalhes. Uma frase curta de personalidade, como &quot;Cheio de energia e adora brincar com todo mundo&quot;, vem antes dos atributos técnicos. Os dados continuam todos ali, só que como coadjuvantes.<br><br>A redação de UX leva a mesma ideia, o nome do pet aparece sempre que possível, e a ação principal diz &quot;Candidatar-se para adotar (nome do pet) em vez de um &quot;Candidatar-se&quot; genérico, um jeito simples de humanizar uma tela. Descrições geradas por IA transformam os dados de cada pet em uma apresentação em primeira pessoa, e todo perfil abre com um cumprimento como &quot;Oi! Eu sou o (nome do pet)&quot; antes de chegar a idade, porte e pelagem.</div>
+                </div>
+                <div id="w-node-cfd695ae-d763-5141-2589-216193582e31-83cc2ce5" class="project-grid-image-wrapper"><img src="../../images/video-adp-pet_profile-mobile.avif" loading="eager" alt="" class="project-grid-image is-cornered is-big_corner"></div>
+                <div id="w-node-_81f2f924-9295-f110-b43c-6936b1959520-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-25rem_max"><img src="../../images/screen-adp-pet_profile-mobile.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 991px) 39vw, (max-width: 1439px) 386px, 466px" srcset="../../images/screen-adp-pet_profile-mobile-p-500.avif 500w, ../../images/screen-adp-pet_profile-mobile.avif 660w" alt="" class="project-grid-image-long-image"></div>
+                </div>
+                <div id="w-node-_8d9a2774-79f5-d3f4-15d8-b185241ba31c-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-40rem_max"><img src="../../images/screen-adp-pet_profile-desktop.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 1279px) 55vw, (max-width: 1439px) 54vw, 59vw" srcset="../../images/screen-adp-pet_profile-desktop-p-500.avif 500w, ../../images/screen-adp-pet_profile-desktop-p-800.avif 800w, ../../images/screen-adp-pet_profile-desktop-p-1080.avif 1080w, ../../images/screen-adp-pet_profile-desktop-p-1600.avif 1600w, ../../images/screen-adp-pet_profile-desktop.avif 1728w" alt="" class="project-grid-image-long-image"></div>
+                </div>
+                <div id="w-node-_8d33913b-8de8-3eda-f1cd-e9c8b3bca0f7-83cc2ce5" class="project-grid-fitter"></div>
+                <div id="w-node-_4c2e5509-9219-bb70-9b48-7bec1b4d7a18-83cc2ce5" class="project-grid-fitter"></div>
+                <div id="w-node-_8407939f-3303-40e8-6462-f2ec835d9328-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/video-adp-pet_profile_modal_desktop.avif" loading="eager" alt="" class="project-grid-image is-max_width-height"></div>
+                </div>
+                <div id="w-node-_527bff97-404a-5966-8f54-4c954d86fd21-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">Antes da papelada: Encontrando quem adota no momento em que decide se candidatar a um pet</div>
+                  <div class="text-size-regular is-75ch">Muita gente passa um bom tempo navegando atrás de um pet antes de criar uma conta, então o cadastro costuma aparecer justo quando alguém decide se candidatar. Muito semelhante ao primeiro checkout de uma loja online, o signup aqui é uma lombada necessária no caminho para algo que a pessoa já quer.<br><br>Quem já está logado pode começar a solicitação de adoção na hora, demais usuários podem entrar ou se cadastrar, e o cadastro começa com uma escolha simples: adotante ou representante de abrigo/ONG. Essa escolha está presente em toda jornada de registro. Quem clica em &quot;Como adotante&quot; ou &quot;Como abrigo/ONG&quot; no CTA de &quot;Get started&quot; já chega com a resposta dada, e a etapa é pulada.</div>
+                </div>
+                <div id="w-node-a0bd0c13-2a2b-5d95-4ab2-8af5b2dbe38c-83cc2ce5" class="project-grid-image-wrapper is-diagram">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-login_modalfs.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 34vw, (max-width: 1439px) 33vw, (max-width: 1919px) 36vw, 480px" srcset="../../images/dgm-login_modalfs-p-500.avif 500w, ../../images/dgm-login_modalfs-p-800.avif 800w, ../../images/dgm-login_modalfs-p-1080.avif 1080w, ../../images/dgm-login_modalfs-p-1600.avif 1600w, ../../images/dgm-login_modalfs-p-2000.avif 2000w, ../../images/dgm-login_modalfs.avif 2592w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="heading-style-h6 is-project_image_aux-text">COMPONENTE DE LOGIN - MODAL/PÁGINA</div>
+                </div>
+                <div id="w-node-_7923e93c-cce0-7ae4-ddde-b918c72d8158-83cc2ce5" class="project-grid-image-wrapper"><img src="../../images/video-adp-registflow-desktop.avif" loading="lazy" alt="" class="project-grid-image is-max_width-height"></div>
+                <div id="w-node-b0b0267b-bdc6-5875-cc8b-0dbc49081606-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-adp-registflow-desktop-03.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 991px) 44vw, (max-width: 1279px) 43vw, (max-width: 1439px) 42vw, (max-width: 1919px) 43vw, 480px" srcset="../../images/screen-adp-registflow-desktop-03-p-500.avif 500w, ../../images/screen-adp-registflow-desktop-03-p-800.avif 800w, ../../images/screen-adp-registflow-desktop-03-p-1080.avif 1080w, ../../images/screen-adp-registflow-desktop-03-p-1600.avif 1600w, ../../images/screen-adp-registflow-desktop-03.avif 1728w" alt="" class="project-grid-image is-max_width-height"></div>
+                </div>
+                <div id="w-node-_27841780-727e-02c5-5d00-89dfe342bb48-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-adp-registflow-desktop-02.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 991px) 44vw, (max-width: 1279px) 43vw, (max-width: 1439px) 42vw, (max-width: 1919px) 43vw, 480px" srcset="../../images/screen-adp-registflow-desktop-02-p-500.avif 500w, ../../images/screen-adp-registflow-desktop-02-p-800.avif 800w, ../../images/screen-adp-registflow-desktop-02-p-1080.avif 1080w, ../../images/screen-adp-registflow-desktop-02-p-1600.avif 1600w, ../../images/screen-adp-registflow-desktop-02.avif 1728w" alt="" class="project-grid-image is-max_width-height"></div>
+                </div>
+                <div id="w-node-f29711b2-2383-311c-c1a0-9d23489eddde-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-adp-registflow-desktop-04.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 991px) 44vw, (max-width: 1279px) 43vw, (max-width: 1439px) 42vw, (max-width: 1919px) 43vw, 480px" srcset="../../images/screen-adp-registflow-desktop-04-p-500.avif 500w, ../../images/screen-adp-registflow-desktop-04-p-800.avif 800w, ../../images/screen-adp-registflow-desktop-04-p-1080.avif 1080w, ../../images/screen-adp-registflow-desktop-04-p-1600.avif 1600w, ../../images/screen-adp-registflow-desktop-04.avif 1728w" alt="" class="project-grid-image is-max_width-height"></div>
+                </div>
+                <div id="w-node-_932cfc00-b993-61a5-2596-bdb4e261e7f9-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-adp-registflow-desktop-05.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 991px) 44vw, (max-width: 1279px) 43vw, (max-width: 1439px) 42vw, (max-width: 1919px) 43vw, 480px" srcset="../../images/screen-adp-registflow-desktop-05-p-500.avif 500w, ../../images/screen-adp-registflow-desktop-05-p-800.avif 800w, ../../images/screen-adp-registflow-desktop-05-p-1080.avif 1080w, ../../images/screen-adp-registflow-desktop-05-p-1600.avif 1600w, ../../images/screen-adp-registflow-desktop-05.avif 1728w" alt="" class="project-grid-image is-max_width-height"></div>
+                </div>
+                <div id="w-node-_1d4f5f82-7dab-0550-abbd-221bb4b8c103-83cc2ce5" class="project-page-stroke-wrapper is-mid_case">
+                  <div class="text-size-large is-project_info is-white">Patinhas na linha pontilhada</div>
+                </div>
+                <div id="w-node-_45b6d945-14e9-3f3f-14a9-fdd3b1bfa5a9-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">&quot;Esperamos que este seja o começo de uma bela amizade!&quot;<br>Conduzindo adotantes do interesse, ao pedido formal</div>
+                  <div class="text-size-regular is-75ch">Seja chegando direto do cadastro ou já logado, o destino é o mesmo: a solicitação de adoção. É aqui que a navegação vira um pedido formal para adotar.<br><br>A solicitação é um questionário dividido em três seções principais, o que ajuda um processo longo a parecer mais leve. As respostas já salvas no Pet Matching Questionnaire entram automaticamente, então quem o completou tem menos para preencher.</div>
+                </div>
+                <div id="w-node-ab25f790-bb25-5409-1e04-2e04ae503b36-83cc2ce5" class="project-grid-image-wrapper is-diagram">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-adp-apl_modal.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 34vw, (max-width: 1439px) 33vw, (max-width: 1919px) 36vw, 480px" srcset="../../images/2c6bde0cabbcf1f2192623e589109418_dgm-adp-apl_modal-p-500.avif 500w, ../../images/2c6bde0cabbcf1f2192623e589109418_dgm-adp-apl_modal-p-800.avif 800w, ../../images/2c6bde0cabbcf1f2192623e589109418_dgm-adp-apl_modal-p-1080.avif 1080w, ../../images/2c6bde0cabbcf1f2192623e589109418_dgm-adp-apl_modal-p-1600.avif 1600w, ../../images/dgm-adp-apl_modal.avif 1680w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="heading-style-h6 is-project_image_aux-text">MODAL INTRODUTÓRIO PARA ADOTANTES</div>
+                </div>
+                <div id="w-node-cfb4760b-7cd9-c2e4-cb93-826456de590e-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-adp-aplflow-desktop-01.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 991px) 44vw, (max-width: 1279px) 43vw, (max-width: 1439px) 42vw, (max-width: 1919px) 43vw, 480px" srcset="../../images/screen-adp-aplflow-desktop-01-p-500.avif 500w, ../../images/screen-adp-aplflow-desktop-01-p-800.avif 800w, ../../images/screen-adp-aplflow-desktop-01-p-1080.avif 1080w, ../../images/screen-adp-aplflow-desktop-01-p-1600.avif 1600w, ../../images/screen-adp-aplflow-desktop-01-p-2000.avif 2000w, ../../images/screen-adp-aplflow-desktop-01.avif 2592w" alt="" class="project-grid-image is-max_width-height"></div>
+                </div>
+                <div id="w-node-_0e486900-09ed-2375-33b8-5cf1e578b2a9-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-adp-aplflow-desktop-02.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 991px) 44vw, (max-width: 1279px) 43vw, (max-width: 1439px) 42vw, (max-width: 1919px) 43vw, 480px" srcset="../../images/screen-adp-aplflow-desktop-02-p-500.avif 500w, ../../images/screen-adp-aplflow-desktop-02-p-800.avif 800w, ../../images/screen-adp-aplflow-desktop-02-p-1080.avif 1080w, ../../images/screen-adp-aplflow-desktop-02-p-1600.avif 1600w, ../../images/screen-adp-aplflow-desktop-02-p-2000.avif 2000w, ../../images/screen-adp-aplflow-desktop-02.avif 2592w" alt="" class="project-grid-image is-max_width-height"></div>
+                </div>
+                <div id="w-node-_19986ec2-930a-9679-68b5-1a91f9b28701-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-adp-aplflow-mobile-01.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 991px) 40vw, (max-width: 1279px) 42vw, (max-width: 1439px) 41vw, (max-width: 1919px) 529px, 480px" srcset="../../images/screen-adp-aplflow-mobile-01-p-500.avif 500w, ../../images/screen-adp-aplflow-mobile-01.avif 660w" alt="" class="project-grid-image is-max_width-height"></div>
+                </div>
+                <div id="w-node-_96ecee4e-b16f-ebf6-71b7-1338367a61fa-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-adp-aplflow-mobile-02.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 991px) 40vw, (max-width: 1279px) 41vw, (max-width: 1919px) 496px, 480px" srcset="../../images/screen-adp-aplflow-mobile-02-p-500.avif 500w, ../../images/screen-adp-aplflow-mobile-02.avif 660w" alt="" class="project-grid-image is-max_width-height"></div>
+                </div>
+                <div id="w-node-ee08def6-3bce-a055-d6c7-5b146461d1d0-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-adp-aplflow-desktop-03.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 991px) 44vw, (max-width: 1279px) 43vw, (max-width: 1439px) 42vw, (max-width: 1919px) 43vw, 480px" srcset="../../images/screen-adp-aplflow-desktop-03-p-500.avif 500w, ../../images/screen-adp-aplflow-desktop-03-p-800.avif 800w, ../../images/screen-adp-aplflow-desktop-03-p-1080.avif 1080w, ../../images/screen-adp-aplflow-desktop-03-p-1600.avif 1600w, ../../images/screen-adp-aplflow-desktop-03-p-2000.avif 2000w, ../../images/screen-adp-aplflow-desktop-03.avif 2592w" alt="" class="project-grid-image is-max_width-height"></div>
+                </div>
+                <div id="w-node-_3d2d6b4f-f80a-f1d5-b444-e0469f75f7ee-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-adp-aplflow-desktop-04.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 991px) 44vw, (max-width: 1279px) 43vw, (max-width: 1439px) 42vw, (max-width: 1919px) 43vw, 480px" srcset="../../images/screen-adp-aplflow-desktop-04-p-500.avif 500w, ../../images/screen-adp-aplflow-desktop-04-p-800.avif 800w, ../../images/screen-adp-aplflow-desktop-04-p-1080.avif 1080w, ../../images/screen-adp-aplflow-desktop-04-p-1600.avif 1600w, ../../images/screen-adp-aplflow-desktop-04-p-2000.avif 2000w, ../../images/screen-adp-aplflow-desktop-04.avif 2592w" alt="" class="project-grid-image is-max_width-height"></div>
+                </div>
+                <div id="w-node-f20a0096-23c6-36a8-0980-4ee058df7d9a-83cc2ce5" class="project-grid-fitter is-hidden"></div>
+                <div id="w-node-_57b3d22f-0ed4-6be0-9782-18efe72adc6b-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-adp-aplflow-desktop-05.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 991px) 44vw, (max-width: 1279px) 43vw, (max-width: 1439px) 42vw, (max-width: 1919px) 43vw, 480px" srcset="../../images/screen-adp-aplflow-desktop-05-p-500.avif 500w, ../../images/screen-adp-aplflow-desktop-05-p-800.avif 800w, ../../images/screen-adp-aplflow-desktop-05-p-1080.avif 1080w, ../../images/screen-adp-aplflow-desktop-05-p-1600.avif 1600w, ../../images/screen-adp-aplflow-desktop-05-p-2000.avif 2000w, ../../images/screen-adp-aplflow-desktop-05.avif 2592w" alt="" class="project-grid-image is-max_width-height"></div>
+                </div>
+                <div id="w-node-_0ab57407-1a47-c6d4-4d1c-4ee7b5639064-83cc2ce5" class="project-page-stroke-wrapper is-mid_case">
+                  <div class="text-size-large is-project_info is-white">Por trás de cada PET</div>
+                </div>
+                <div id="w-node-_61dd6ef2-979b-5a32-142e-cd2e8d4ccd91-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">Reunindo animais, listagens e equipes em um só painel para os abrigos</div>
+                  <div class="text-size-regular is-75ch">Com a solicitação enviada, a história atravessa para o outro lado da tela. O painel de pets e o painel de solicitações formam juntos o coração do CMS do Petches para abrigos, e é no painel de pets que nasce cada perfil que os adotantes encontram na busca.<br><br>A rotina de um abrigo raramente gira em torno de um animal por vez, então o painel foi feito para volume. O botão Adicionar novo pet cadastra um ou vários de uma vez. Com vários pets selecionados, o botão Ações aplica mudanças em lote, como atualizar taxas e condições de adoção, definir um responsável, mudar o status de listagem, criar uma adoção em dupla ou marcar pets como adotados fora da plataforma.<br><br>Filtros por status; como listado, não listado e cuidados especiais, combinados a opções de agrupamento; como espécie ou membro da equipe responsável, mantêm listas longas organizadas e fáceis de percorrer, e ajudam a equipe a manter as informações em dia.<br><br>A gestão da equipe fica na barra lateral, papéis e permissões se mostraram uma necessidade importante para organizações de portes e recursos diferentes, já que uma ONG pequena e um abrigo grande dificilmente têm a mesma estrutura de equipe.</div>
+                </div>
+                <div id="w-node-_6c13a26a-380c-68cf-cdac-f31e9ccd0671-83cc2ce5" class="project-grid-image-wrapper"><img src="../../images/screen-shlt-dashboard.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 991px) 93vw, (max-width: 1279px) 90vw, (max-width: 1919px) 89vw, 1579px" srcset="../../images/567ac34a1e42ca87c6fd2a88f3072c82_screen-shlt-dashboard-p-500.png 500w, ../../images/567ac34a1e42ca87c6fd2a88f3072c82_screen-shlt-dashboard-p-800.png 800w, ../../images/567ac34a1e42ca87c6fd2a88f3072c82_screen-shlt-dashboard-p-1080.png 1080w, ../../images/screen-shlt-dashboard.avif 2592w" alt="" class="project-grid-image"></div>
+                <div id="w-node-c662ac6f-6f9d-9206-c435-e734a17d4f9b-83cc2ce5" class="project-grid-image-wrapper is-diagram">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-notifications02.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 33vw, (max-width: 1279px) 36vw, (max-width: 1439px) 38vw, (max-width: 1919px) 41vw, 480px" srcset="../../images/f24e94c2d68f01044f7be8c37febbd00_dgm-notifications02-p-500.avif 500w, ../../images/f24e94c2d68f01044f7be8c37febbd00_dgm-notifications02-p-800.avif 800w, ../../images/f24e94c2d68f01044f7be8c37febbd00_dgm-notifications02-p-1080.avif 1080w, ../../images/f24e94c2d68f01044f7be8c37febbd00_dgm-notifications02-p-1600.avif 1600w, ../../images/f24e94c2d68f01044f7be8c37febbd00_dgm-notifications02-p-2000.avif 2000w, ../../images/dgm-notifications02.avif 2592w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-notifications01.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 24vw, (max-width: 1279px) 19vw, (max-width: 1439px) 17vw, (max-width: 1919px) 18vw, 480px" srcset="../../images/dgm-notifications01-p-500.avif 500w, ../../images/dgm-notifications01.avif 840w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="heading-style-h6 is-project_image_aux-text">COMPONENTE DE NOTIFICAÇÕES</div>
+                </div>
+                <div id="w-node-c21181fc-2b1f-ba1d-4889-02716e0d668e-83cc2ce5" class="project-grid-fitter"></div>
+                <div id="w-node-_335c5db0-030f-1ede-6026-eb0ba3761b99-83cc2ce5" class="project-grid-image-wrapper is-diagram">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-shelter_pet_cards-01.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 19vw, (max-width: 1439px) 13vw, (max-width: 1919px) 14vw, 15vw" srcset="../../images/dgm-shelter_pet_cards-01-p-500.avif 500w, ../../images/dgm-shelter_pet_cards-01.avif 570w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-shelter_pet_cards-03.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 19vw, (max-width: 1439px) 13vw, (max-width: 1919px) 14vw, 15vw" srcset="../../images/dgm-shelter_pet_cards-03-p-500.avif 500w, ../../images/dgm-shelter_pet_cards-03.avif 570w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-shelter_pet_cards-02.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 19vw, (max-width: 1439px) 13vw, (max-width: 1919px) 14vw, 15vw" srcset="../../images/dgm-shelter_pet_cards-02-p-500.avif 500w, ../../images/dgm-shelter_pet_cards-02.avif 570w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-shelter_pet_cards-04.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 19vw, (max-width: 1439px) 13vw, (max-width: 1919px) 14vw, 15vw" srcset="../../images/dgm-shelter_pet_cards-04-p-500.avif 500w, ../../images/dgm-shelter_pet_cards-04.avif 570w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="heading-style-h6 is-project_image_aux-text">EXEMPLOS DE PET CARD</div>
+                </div>
+                <div id="w-node-dbf6f1cd-26f7-a352-b7a0-92a49dd9eadf-83cc2ce5" class="project-page-stroke-wrapper is-mid_case">
+                  <div class="text-size-regular is-75ch">Cada card se lê como a pasta de ficha de um pet, o cabeçalho mostra o nome e os principais status: se o pet está listado, se tem condições de adoção e/ou se é de cuidados especiais. Ao lado, o número do pet no registro da organização e os dias desde o cadastro, o que facilita enxergar estadias longas.<br><br>Mais abaixo, os principais dados biográficos e de saúde aparecem como contagens, checks e status, e dá para entender a situação de um pet sem abrir o perfil. A terceira seção traz a pontuação do perfil e o desempenho, com o total de visualizações e as solicitações ativas no momento. No rodapé de cada card fica o membro da equipe responsável pelo pet, então quem responde por quem fica visível antes de alguém precisar perguntar.</div>
+                </div>
+                <div id="w-node-_40a67685-a13e-0408-ff64-713c326c5d96-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">Cadastrando um pet ou vários, com um modelo CSV pensado para dados limpos</div>
+                  <div class="text-size-regular is-75ch">Antes de qualquer pet aparecer no painel ou listing, alguém precisa registrá-lo, e abrigos raramente recebem um animal de cada vez. O cadastro em lote foi um dos fluxos-chave que surgiram no discovery, e por isso o registro foi pensado para um pet ou para vários.<br><br>O cadastro em lote acontece por um modelo CSV que o usuário baixa, preenche e reenvia. Como planilhas funcionam melhor com um valor por célula, dados com mais de um valor ganham colunas próprias: Raça A e Raça B para pets de raças mistas, e Cor 1, 2 e 3 para a pelagem. Assim, o pet continua aparecendo na busca quando alguém filtra por apenas um desses valores. E aqui um detalhe importante sobre a construção do modelo, a maioria das colunas é formatada como menu suspenso, então todo abrigo usa o vocabulário do banco de dados do sistema, em vez de dois nomes para a mesma raça, como &quot;Affenpinscher&quot; e &quot;Zwergaffenpinscher&quot;.<br><br>O modelo já vem pré-mapeado. Na importação, cada coluna mostra o campo correspondente do CMS com uma tag de &quot;correspondência sugerida&quot;, o que dá mais uma confirmação antes de a pessoa finalizar o envio.</div>
+                </div>
+                <div id="w-node-e0900dbe-7832-a31e-c41d-118b758d3a9b-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-shlt-bulkpetflow-01.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 991px) 65vw, (max-width: 1279px) 43vw, (max-width: 1439px) 42vw, (max-width: 1919px) 43vw, 480px" srcset="../../images/screen-shlt-bulkpetflow-01-p-500.avif 500w, ../../images/screen-shlt-bulkpetflow-01-p-800.avif 800w, ../../images/screen-shlt-bulkpetflow-01-p-1080.avif 1080w, ../../images/screen-shlt-bulkpetflow-01-p-1600.avif 1600w, ../../images/screen-shlt-bulkpetflow-01.avif 1920w" alt="" class="project-grid-image is-max_width-height"></div>
+                </div>
+                <div id="w-node-_3e7288a3-d12d-a281-3c16-01b9e1416d34-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-shlt-bulkpetflow-02.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 1439px) 65vw, (max-width: 1919px) 70vw, 480px" srcset="../../images/screen-shlt-bulkpetflow-02-p-500.avif 500w, ../../images/screen-shlt-bulkpetflow-02-p-800.avif 800w, ../../images/screen-shlt-bulkpetflow-02-p-1080.avif 1080w, ../../images/screen-shlt-bulkpetflow-02-p-1600.avif 1600w, ../../images/screen-shlt-bulkpetflow-02.avif 1920w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/video-shlt-bulkpetflow.avif" loading="lazy" alt="" class="project-grid-image is-max_width-height is-corner_0"></div>
+                </div>
+                <div id="w-node-_9c8c4abb-8ba8-a11f-80ee-a66120cb0b90-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-shlt-bulkpetflow-03.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 1439px) 65vw, (max-width: 1919px) 70vw, 480px" srcset="../../images/screen-shlt-bulkpetflow-03-p-500.avif 500w, ../../images/screen-shlt-bulkpetflow-03-p-800.avif 800w, ../../images/screen-shlt-bulkpetflow-03-p-1080.avif 1080w, ../../images/screen-shlt-bulkpetflow-03-p-1600.avif 1600w, ../../images/screen-shlt-bulkpetflow-03.avif 1920w" alt="" class="project-grid-image is-max_width-height"></div>
+                </div>
+                <div id="w-node-dffd2e55-a09a-25fd-530e-ad874586ebc8-83cc2ce5" class="project-grid-image-wrapper is-diagram">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-shlt-import_states-2.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 1439px) 22vw, (max-width: 1919px) 23vw, 480px" srcset="../../images/dgm-shlt-import_states-2-p-500.avif 500w, ../../images/dgm-shlt-import_states-2-p-800.avif 800w, ../../images/dgm-shlt-import_states-2.avif 1080w" alt="" class="project-grid-image"></div>
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-shlt-import_states-1.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 26vw, (max-width: 1279px) 25vw, (max-width: 1439px) 26vw, (max-width: 1919px) 27vw, 480px" srcset="../../images/dgm-shlt-import_states-1-p-500.avif 500w, ../../images/dgm-shlt-import_states-1-p-800.avif 800w, ../../images/dgm-shlt-import_states-1.avif 1080w" alt="" class="project-grid-image"></div>
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-shlt-import_states.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 30vw, (max-width: 1439px) 29vw, (max-width: 1919px) 31vw, 480px" srcset="../../images/dgm-shlt-import_states-p-500.avif 500w, ../../images/dgm-shlt-import_states-p-800.avif 800w, ../../images/dgm-shlt-import_states.avif 1080w" alt="" class="project-grid-image"></div>
+                  <div class="heading-style-h6 is-project_image_aux-text">CONFIRMAÇÃO FINAL DE IMPORTAÇÃO - ESTADOS A, B E C</div>
+                </div>
+                <div id="w-node-ca803a57-7a41-51cf-3481-bb5e047bfa52-83cc2ce5" class="project-page-stroke-wrapper is-mid_case">
+                  <div class="text-size-large is-project_info is-white">A história completa</div>
+                </div>
+                <div id="w-node-d0ba6df4-9820-08bd-9501-15ec379852c7-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">Separando dados operacionais de detalhes editáveis no modal do pet, para a ficha continuar fácil de ler</div>
+                  <div class="text-size-regular is-75ch">O modal do pet abre a partir da base de pets e foi feito para leitura rápida e edição ocasional. Por isso, as seções de informação ficam bloqueadas por padrão e mostram só o essencial. Cada uma tem seu próprio controle de edição, o que mantém a tela leve, alivia a carga cognitiva do usuário, e reduz o CLS (Cumulative Layout Shift) do modal.<br><br>Mas aqui nem todo mundo segura a caneta, e as permissões seguem a mesma divisão do layout. À esquerda, ajustes como assignee(responsável pelo pet) e as condições de adoção só podem ser alterados por admins. À direita, os detalhes do pet podem ser editados pelo membro da equipe responsável e por pessoas com permissões especiais.<br><br>O status de listagem e o botão de compartilhar ficam lado a lado porque os dois tratam da visibilidade do perfil, dentro e fora da plataforma. Basta ativar o toggle para listar um pet e usar o botão para copiar link público do perfil ou baixar um kit de compartilhamento com materiais visuais para redes sociais, um atalho útil para abrigos que não conseguem se integrar totalmente a outros canais.</div>
+                </div>
+                <div id="w-node-_9be05f97-5cee-fce8-046e-30d9696a8aba-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-40rem_max"><img src="../../images/screen-shlt-petmodal_full.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 1279px) 55vw, (max-width: 1439px) 54vw, (max-width: 1919px) 59vw, 60vw" srcset="../../images/screen-shlt-petmodal_full-p-500.png 500w, ../../images/screen-shlt-petmodal_full.avif 1920w" alt="" class="project-grid-image-long-image"></div>
+                </div>
+                <div id="w-node-_3f924ba1-cc40-625f-27d5-b42a46c33d4e-83cc2ce5" class="project-grid-image-wrapper is-diagram">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-petmodal_elements-1.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 19vw, (max-width: 1439px) 18vw, (max-width: 1919px) 19vw, 352px" srcset="../../images/dgm-petmodal_elements-1-p-500.avif 500w, ../../images/dgm-petmodal_elements-1.avif 640w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-petmodal_elements-1.1.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 37vw, (max-width: 1439px) 36vw, (max-width: 1919px) 38vw, 480px" srcset="../../images/dgm-petmodal_elements-1.1-p-500.avif 500w, ../../images/dgm-petmodal_elements-1.1.avif 640w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="heading-style-h6 is-project_image_aux-text"> ABA DE &quot;ADMINISTRATION&quot; - ESTADOS DO COMPONENTE (amostra)</div>
+                </div>
+                <div id="w-node-_37ad91d1-54e2-d06e-62a7-9188ecf07936-83cc2ce5" class="project-grid-fitter"></div>
+                <div id="w-node-_9392884f-e5ce-7b66-5679-823be483c7f6-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">As informações BIOGRÁFICAS essenciais de cada pet</div>
+                  <div class="text-size-regular is-75ch">A seção Bio reúne o essencial: os campos sem os quais um perfil não funciona. Eles alimentam os filtros principais e boa parte do algoritmo de matching, então um campo essencial vazio pode quebrar os dois.<br><br>Por isso, todo pet com um campo essencial em branco deixa de ser listado automaticamente até a lacuna ser preenchida. É uma regra firme, mas mantém cada perfil fiel à realidade e cada filtro confiável.</div>
+                </div>
+                <div id="w-node-bf65219a-9655-f767-0a42-3686a6d0c773-83cc2ce5" class="project-grid-image-wrapper is-diagram">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-petmodal_elements-2.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 44vw, (max-width: 1279px) 34vw, (max-width: 1439px) 36vw, (max-width: 1919px) 41vw, 480px" srcset="../../images/dgm-petmodal_elements-2-p-500.avif 500w, ../../images/dgm-petmodal_elements-2-p-800.avif 800w, ../../images/dgm-petmodal_elements-2-p-1080.avif 1080w, ../../images/dgm-petmodal_elements-2.avif 1440w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-petmodal_elements-2.1.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 39vw, (max-width: 1279px) 21vw, (max-width: 1439px) 20vw, (max-width: 1919px) 18vw, 480px" srcset="../../images/dgm-petmodal_elements-2.1-p-500.avif 500w, ../../images/dgm-petmodal_elements-2.1-p-800.avif 800w, ../../images/dgm-petmodal_elements-2.1.avif 975w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="heading-style-h6 is-project_image_aux-text">SEÇÃO &quot;BIO&quot; - ESTADOS DO COMPONENTE (amostra)</div>
+                </div>
+                <div id="w-node-_639b3ab1-39ce-1b65-b754-91c06cb3fed4-83cc2ce5" class="project-grid-image-wrapper is-diagram">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-petmodal_elements-3.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 28vw, (max-width: 1439px) 27vw, (max-width: 1919px) 31vw, 480px" srcset="../../images/dgm-petmodal_elements-3-p-500.avif 500w, ../../images/dgm-petmodal_elements-3-p-800.avif 800w, ../../images/dgm-petmodal_elements-3-p-1080.avif 1080w, ../../images/dgm-petmodal_elements-3.avif 1440w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-petmodal_elements-3.1.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 28vw, (max-width: 1439px) 27vw, (max-width: 1919px) 28vw, 480px" srcset="../../images/dgm-petmodal_elements-3.1-p-500.avif 500w, ../../images/dgm-petmodal_elements-3.1-p-800.avif 800w, ../../images/dgm-petmodal_elements-3.1-p-1080.avif 1080w, ../../images/dgm-petmodal_elements-3.1.avif 1440w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="heading-style-h6 is-project_image_aux-text">SEÇÃO &quot;BEHAVIOR&quot; - ESTADOS DO COMPONENTE (amostra)</div>
+                </div>
+                <div id="w-node-_29c679fd-8478-df65-b30b-a4885c3c4dbe-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">Descrevendo temperamento e alimentando o sistema de matching</div>
+                  <div class="text-size-regular is-75ch">As &quot;Behavior tags&quot; se dividem em temperamento, convivência e treinamento, e cada uma tem três funções. Elas mostram o temperamento do pet para quem adota num relance, ativam os filtros de comportamento na busca e alimentam a segunda parte do algoritmo de matching.<br><br>Essa última função age de duas formas. Do lado do abrigo, as tags fornecem dados extras para calcular o quanto cada candidato combina com o pet, do lado dos adotantes, elas permitem cruzar o pet com as respostas do Pet Matching Questionnaire.</div>
+                </div>
+                <div id="w-node-_62aaa765-ab10-5aa8-7037-098d25b70ae8-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">Mesmo tema, propriedades e consequências diferentes</div>
+                  <div class="text-size-regular is-75ch">A seção de saúde tem quatro subseções. Castração e microchip vêm primeiro, apresentados como status e preenchimentos diretos. Os detalhes de cuidados especiais, embora agrupados com as demais condições de saúde no perfil do pet, ganham outro destaque: ficam no canto superior, tanto no card do pet no abrigo quanto no card da lista. Assim, o que afeta o dia a dia do pet no abrigo, e pesa mais para certos grupos de adotantes, fica sempre visível.<br><br>A vacinação fecha a seção; abrigos costumam vacinar em mutirão, então os registros precisam ser rápidos de criar e fáceis de ler. Cada registro tem cinco campos obrigatórios, com a opção &quot;desconhecido&quot; para o que não se sabe. A maioria dos campos utiliza o componente combobox, conectado a diferentes datasets, como a base de marcas farmacêuticas da plataforma Petches ou o registro de membros da equipe com a tag VET. <br><br>Para evitar duplicatas, vacinas e doses podem ser criadas ou excluídas, mas nunca editadas. Uma dose ou está no registro, ou não está.</div>
+                </div>
+                <div id="w-node-_38a6f87d-2fac-1be0-6d89-e98a771f2fe7-83cc2ce5" class="project-grid-image-wrapper is-diagram">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-petmodal_elements-4.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 41vw, (max-width: 1279px) 26vw, (max-width: 1439px) 24vw, (max-width: 1919px) 21vw, 480px" srcset="../../images/d3bdbf80ca8932a28ae7775b7e2cf202_dgm-petmodal_elements-4-p-500.avif 500w, ../../images/d3bdbf80ca8932a28ae7775b7e2cf202_dgm-petmodal_elements-4-p-800.avif 800w, ../../images/d3bdbf80ca8932a28ae7775b7e2cf202_dgm-petmodal_elements-4-p-1080.avif 1080w, ../../images/dgm-petmodal_elements-4.avif 1440w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-petmodal_elements-4.1.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 41vw, (max-width: 1279px) 30vw, (max-width: 1439px) 32vw, (max-width: 1919px) 39vw, 480px" srcset="../../images/dgm-petmodal_elements-4.1-p-500.avif 500w, ../../images/dgm-petmodal_elements-4.1-p-800.avif 800w, ../../images/dgm-petmodal_elements-4.1-p-1080.avif 1080w, ../../images/dgm-petmodal_elements-4.1.avif 1200w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="heading-style-h6 is-project_image_aux-text">SEÇÃO &quot;HEALTH &amp; CARE&quot; - ESTADOS DO COMPONENTE (amostra)</div>
+                </div>
+                <div id="w-node-c54817f6-477c-f940-8099-da7cec210b95-83cc2ce5" class="project-grid-image-wrapper is-diagram">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-petmodal_elements-5.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 38vw, (max-width: 1279px) 20vw, (max-width: 1439px) 19vw, (max-width: 1919px) 17vw, 480px" srcset="../../images/dgm-petmodal_elements-5-p-500.avif 500w, ../../images/dgm-petmodal_elements-5-p-800.avif 800w, ../../images/dgm-petmodal_elements-5-p-1080.avif 1080w, ../../images/dgm-petmodal_elements-5.avif 1440w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-petmodal_elements-5.1.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 46vw, (max-width: 1279px) 35vw, (max-width: 1439px) 37vw, (max-width: 1919px) 41vw, 480px" srcset="../../images/dgm-petmodal_elements-5.1-p-500.avif 500w, ../../images/dgm-petmodal_elements-5.1-p-800.avif 800w, ../../images/dgm-petmodal_elements-5.1-p-1080.avif 1080w, ../../images/dgm-petmodal_elements-5.1.avif 1440w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="heading-style-h6 is-project_image_aux-text">SEÇÃO &quot;PICTURES&quot; - ESTADOS DO COMPONENTE (amostra)</div>
+                </div>
+                <div id="w-node-_7ae9a035-3b65-2067-fada-0a9d41f1eebb-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">&quot;Olha o passarinho!&quot;</div>
+                  <div class="text-size-regular is-75ch">Cada pet pode ter de uma a quatro fotos e vídeos, e um pet sem ao menos uma imagem continua fora da lista até que um envio dê certo.<br><br>Usuários podem enviar, reenquadrar, substituir, reordenar, excluir e baixar os originais, e o nome do arquivo da foto de capa também aparece. Como a pesquisa mostrou que muitos abrigos guardam as imagens espalhadas, sem um banco de fotos unificado, saber o nome do arquivo facilita achar o original, seja para manter um visual consistente nas redes sociais, seja para reorganizar os dados.<br><br>A prévia mostra como o álbum aparece no card do pet na lista e no perfil do pet, no desktop e no celular, ao utilizar uma versão estática reduzida dos mesmos componentes usados do lado de quem adota, o abrigo vê exatamente o que o adotante vê.</div>
+                </div>
+                <div id="w-node-_6cec4f43-0270-64f9-ddcf-57f98395eb41-83cc2ce5" class="project-page-stroke-wrapper is-mid_case">
+                  <div class="text-size-large is-project_info is-white">As solicitações chegaram, E AGORA? </div>
+                </div>
+                <div id="w-node-c593abc7-fb29-084f-f970-e4e82d3a247e-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">Desenhando o modal de APLICAÇÃO DE ADOÇÃO, com cinco ações SEMPRE ao alcance</div>
+                  <div class="text-size-regular is-75ch">As solicitações começaram a chegar, e a pergunta agora é: Será se esse é realmente o lar certo esse animalzinho? Aqui, cinco ações principais ficam ao alcance: ver o perfil do candidato; conversar com ele; rejeitar a solicitação; compará-lo com outros candidatos e avançar o processo.<br><br>Um detalhe de microinteração e redação de UX: a solicitação passa por cinco etapas em sequência, e o botão principal só ganha um rótulo específico na etapa de aprovação, quando passa a dizer &quot;Aprovar a solicitação de [nome do candidato]&quot;. O botão de rejeitar segue a mesma lógica.<br><br>Aprovar um candidato significa, por consequência, dispensar outros candidatos interessados daquele mesmo pet, então o rótulo dinâmico funciona como uma primeira lombada cognitiva antes de uma decisão importante. Com a aprovação, o pet some automaticamente da lista, para que ninguém mais se candidate a ele.<br><br>Mas, o que a etapa de discovery também mostrou é que nem toda solicitação aprovada vira uma adoção de sucesso, por isso, o pet só é removido de vez da listagem quando o abrigo marca a adoção como finalizada.</div>
+                </div>
+                <div id="w-node-d0ba6df4-9820-08bd-9501-15ec379852cf-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/screen-shlt-applmodal.avif" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 93vw, (max-width: 1439px) 65vw, (max-width: 1919px) 70vw, 480px" srcset="../../images/screen-shlt-applmodal-p-500.avif 500w, ../../images/screen-shlt-applmodal-p-800.avif 800w, ../../images/screen-shlt-applmodal-p-1080.avif 1080w, ../../images/screen-shlt-applmodal-p-1600.avif 1600w, ../../images/screen-shlt-applmodal.avif 1920w" alt="" class="project-grid-image is-max_width-height"></div>
+                </div>
+                <div id="w-node-cddc9e09-d6a5-61e2-c1de-19a22bf1ed76-83cc2ce5" class="project-grid-image-wrapper is-diagram">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-shlt-aplmodal_elements-01.avif" loading="lazy" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="heading-style-h6 is-project_image_aux-text">ABA DE &quot;APPLICATION INFO&quot;</div>
+                </div>
+                <div id="w-node-a5d8f84c-6322-9606-799f-6a31449d2904-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">Informações da solicitação e detalhamento do match</div>
+                  <div class="text-size-regular is-75ch">Além das informações básicas do candidato, a aba da esquerda destaca o Match Strength. <br><br>A força do match é a leitura do algoritmo sobre o quanto um candidato combina com um pet, e começa com as respostas do formulário de  solicitação de adoção. As preferências salvas no Pet Matching Questionnaire também entram na conta, mas pesam menos que as respostas da solicitação. Para a pontuação não inflar de forma artificial, adotantes podem escolher até 10 preferências no total, distribuídas entre as categorias. Menos escolhas, mais deliberadas, dão um sinal mais forte.</div>
+                </div>
+                <div id="w-node-_4b68d109-14b5-40ef-1cc7-614b01fe7e08-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">Mantendo à vista as respostas do candidato e o andamento da adoção</div>
+                  <div class="text-size-regular is-75ch">O lado direito do modal reúne as respostas do candidato e o tracker da adoção. As respostas em texto longo ganham mais espaço e mais peso visual, porque são as que merecem uma leitura mais devagar e um julgamento cuidadoso.<br><br>O tracker mostra a etapa em que a solicitação está e o estado principal da mesma, mostrando o que é crucial. </div>
+                </div>
+                <div id="w-node-ee36efea-9908-7d45-c83e-b1c45508f2b3-83cc2ce5" class="project-grid-image-wrapper is-diagram">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-shlt-aplmodal_elements-02.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 65vw, (max-width: 1439px) 56vw, (max-width: 1919px) 60vw, 480px" srcset="../../images/dgm-shlt-aplmodal_elements-02-p-500.avif 500w, ../../images/dgm-shlt-aplmodal_elements-02-p-800.avif 800w, ../../images/dgm-shlt-aplmodal_elements-02-p-1080.avif 1080w, ../../images/dgm-shlt-aplmodal_elements-02.avif 1440w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="heading-style-h6 is-project_image_aux-text">ABA DE &quot;APPLICATION TRACKING/QUESTIONNAIRE&quot;</div>
+                </div>
+                <div id="w-node-a6260169-7872-9e2b-ab9b-e4ddb1bb048e-83cc2ce5" class="project-grid-image-wrapper is-diagram">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-shlt-adoption_tracker.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 51vw, (max-width: 1439px) 56vw, (max-width: 1919px) 60vw, 480px" srcset="../../images/dgm-shlt-adoption_tracker-p-500.avif 500w, ../../images/dgm-shlt-adoption_tracker-p-800.avif 800w, ../../images/dgm-shlt-adoption_tracker-p-1080.avif 1080w, ../../images/dgm-shlt-adoption_tracker.avif 1464w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="heading-style-h6 is-project_image_aux-text">VARIANTES DO COMPONENTE DE &quot;APPLICATION TRACKER&quot; (amostra)</div>
+                </div>
+                <div id="w-node-_13a10710-ca1b-ed6f-4311-162943722f28-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-75ch">Estados como a espera pela confirmação do candidato são marcados em roxo, enquanto os estados padrão de sucesso e alerta usam cores técnicas.<br><br>Detalhes extras, como tipo de agendamento, horário, local, meio e responsável, aparecem quando o usuário opta por ver ou editar as informações e os critérios da etapa em que a candidatura se encontra. Os níveis de permissão de cada membro também se aplicam aqui.</div>
+                </div>
+                <div id="w-node-_8c4ac264-dce0-4cd4-b6b3-ec69f005debf-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">Fluxos condicionais da solicitação, com thumbnails para confirmar quem está agindo</div>
+                  <div class="text-size-regular is-75ch">Os pets seguem um ritmo de editar, salvar e publicar, mas as solicitações funcionam de forma diferente. Os subfluxos condicionais ligados à gestão de uma solicitação abrem em uma gaveta lateral, que acrescenta uma pausa para planejar e confirmar antes de qualquer decisão importante.<br><br>O campo de credenciais mostra a foto do perfil atualmente selecionado, pois muitos abrigos dividem um computador central entre vários membros da equipe, então entrar na conta de outra pessoa é um deslize fácil. A foto corta pela raiz o clássico &quot;por que minha senha não funciona?&quot; e evita que o usuário preencha todos os campos para só depois descobrir que estava no perfil errado.</div>
+                </div>
+                <div id="w-node-_0764a201-03b6-bb6a-f8bf-23aebc154fb1-83cc2ce5" class="project-grid-image-wrapper">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/video-shlt-appl_sidedrawer.avif" loading="eager" alt="" class="project-grid-image is-max_width-height"></div>
+                </div>
+                <div id="w-node-b7951f47-5425-1c47-9ca9-ab338df8cac6-83cc2ce5" class="project-grid-image-wrapper is-diagram">
+                  <div class="wrapper-image_flex-auto_overflow is-overflow_visible"><img src="../../images/dgm-shlt-side_drawer_full.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 51vw, (max-width: 1279px) 54vw, (max-width: 1919px) 638px, 480px" srcset="../../images/dgm-shlt-side_drawer_full-p-500.avif 500w, ../../images/dgm-shlt-side_drawer_full-p-800.avif 800w, ../../images/dgm-shlt-side_drawer_full-p-1080.avif 1080w, ../../images/dgm-shlt-side_drawer_full.avif 1280w" alt="" class="project-grid-image is-max_width-height"></div>
+                  <div class="heading-style-h6 is-project_image_aux-text">GAVETA LATERAL - EXEMPLO DE ESTADO</div>
+                </div>
+                <div id="w-node-fa274cc2-651a-bd3e-3226-b6d8aed2c254-83cc2ce5" class="project-grid-fitter"></div>
+                <div id="w-node-_84962a13-b790-db61-fe51-3393d6d4ce46-83cc2ce5" class="project-page-stroke-wrapper is-mid_case">
+                  <div class="text-size-large is-project_info is-white">Tails by the Numbers</div>
+                </div>
+                <div id="w-node-b4e1cfbe-5029-9a27-e8af-dd28e1fb02bd-83cc2ce5" class="project-page-stroke-wrapper is-mid_case is-0_bottom_padding">
+                  <div class="text-size-regular is-case_study_subtitle is-75ch">What would an efficient CMS be without some analytics?</div>
+                  <div class="text-size-regular is-75ch">Com as métricas nativas, os abrigos acompanham o andamento do trabalho sem sair da plataforma onde ele acontece.<br><br>A taxa de conversão de adoção, por exemplo, mostra quantos pets de fato encontram um lar, enquanto o tempo médio de espera no abrigo e o tempo médio entre a candidatura e a adoção revelam quanto dura, na prática, o caminho até uma nova casa. Os perfis mais visitados apontam os pets que atraem mais olhares, e cruzar visualizações com candidaturas por pet ajuda a identificar perfis que recebem muita atenção e poucos candidatos.<br><br>Com números assim, um palpite vira algo sobre o qual a equipe pode agir.</div>
+                </div>
+                <div id="w-node-d0ba6df4-9820-08bd-9501-15ec379852e6-83cc2ce5" class="project-grid-image-wrapper is-diagram"><img src="../../images/dgm-analytics.avif" loading="lazy" sizes="(max-width: 479px) 80vw, (max-width: 767px) 85vw, (max-width: 991px) 84vw, (max-width: 1439px) 80vw, (max-width: 1919px) 83vw, 88vw" srcset="../../images/dgm-analytics-p-500.avif 500w, ../../images/dgm-analytics-p-800.avif 800w, ../../images/dgm-analytics-p-1080.avif 1080w, ../../images/dgm-analytics-p-1600.avif 1600w, ../../images/dgm-analytics-p-2000.avif 2000w, ../../images/dgm-analytics.avif 2672w" alt="" class="project-grid-image">
+                  <div class="heading-style-h6 is-project_image_aux-text">EXEMPLO DE COMPONENT DE ANALYTICS</div>
+                </div>
+                <div id="w-node-d0ba6df4-9820-08bd-9501-15ec37985393-83cc2ce5" class="project-grid-slide-wrapper is-hidden">
+                  <div data-delay="4000" data-animation="slide" class="slider-2 w-slider" data-autoplay="false" data-easing="ease" data-hide-arrows="false" data-disable-swipe="false" data-autoplay-limit="0" data-nav-spacing="2" data-duration="500" data-infinite="false">
+                    <div class="mask-2 w-slider-mask">
+                      <div class="slide-2 w-slide">
+                        <div class="div-block-20">
+                          <div class="div-block-21"><img src="../../images/tela-mobile-insuring-item-flow-2.avif" loading="lazy" width="640" alt="" class="image-6"></div>
+                        </div>
+                      </div>
+                      <div class="slide-2 w-slide">
+                        <div class="div-block-20">
+                          <div class="div-block-21"><img src="../../images/tela-mobile-insuring-item-flow-2.avif" loading="lazy" width="640" alt="" class="image-6"></div>
+                        </div>
+                      </div>
+                      <div class="slide-2 w-slide">
+                        <div class="div-block-20">
+                          <div class="div-block-21"><img src="../../images/tela-mobile-insuring-item-flow-2.avif" loading="lazy" width="640" alt="" class="image-6"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="left-arrow-2 w-slider-arrow-left">
+                      <div class="slider_arrow w-icon-slider-left"></div>
+                    </div>
+                    <div class="right-arrow-2 w-slider-arrow-right">
+                      <div class="slider_arrow w-icon-slider-right"></div>
+                    </div>
+                    <div class="slide-nav-2 w-slider-nav w-slider-nav-invert w-shadow w-round"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-info-grid-wrapper is-page_ending">
+                <div class="div-100">
+                  <div class="heading-style-h6 text-color-light-grey is-sticky">E VIVERAM FELIZES PARA SEMPRE...</div>
+                </div>
+                <div id="w-node-d0ba6df4-9820-08bd-9501-15ec379853ab-83cc2ce5" class="project-page-stroke-wrapper is-case_info">
+                  <div class="heading-style-h5 is-project_page_desc">A ideia da plataforma Petches nasce de um descompasso de expectativas. Quem quer adotar imagina uma vida com um pet, o abrigo conhece o animal de verdade, e boa parte do atrito da adoção mora na distância entre essas duas coisas.<br><br>Da busca ao painel, cada tela foi conferida pelos dois lados do vidro. O algoritimo de matching envolve contexto real, os dados de saúde ficam à vista, os status das solicitações mantêm todo mundo por dentro e o CMS se adapta a abrigos de portes e recursos diferentes. Até o atrito foi pensado: um rótulo de botão faz a pessoa parar um instante antes de uma decisão pesada.<br><br>Uma adoção bem-sucedida começa quando a expectativa de quem adota se intersecciona com o que um pet realmente precisa. Encurtar essa distância é o trabalho principal da Petches enquanto produto.</div>
+                </div>
+              </div>
+              <div class="next-project-wrapper">
+                <div class="project-wrapper">
+                  <div class="heading-style-h4 is-all_caps">outros cases<br></div>
+                  <div class="next-project-component">
+                    <div id="w-node-_5967a48c-7df6-d128-ef44-90c8ef4cc3ab-83cc2ce5" class="project-perspective is--next-_project">
+                      <div class="project-content-block">
+                        <a href="../../pt/work/designing-mobile-first-insurance-for-everyday-digital-life.html" class="project-link-wrapper w-inline-block">
+                          <div class="project-content-wrapper is--next-_project">
+                            <div id="w-node-_5967a48c-7df6-d128-ef44-90c8ef4cc3af-83cc2ce5" class="case-study-content-grid is--next-_project">
+                              <div class="case-study-item is-100">
+                                <div class="text-size-large is-case_study_name is-next_project">Encaixando um serviço de seguro mobile-first na vida digital diária</div>
+                              </div>
+                              <div class="div-flex-horizontal is-wraping is-project_item">
+                                <div class="text-size-small is-project_item_desc">Não é surpresa pra ninguém que muita gente desconfie de seguros. Mas como lidar com esse &quot;bicho-papão&quot;?</div>
+                              </div>
+                            </div>
+                            <div id="w-node-_5967a48c-7df6-d128-ef44-90c8ef4cc3b6-83cc2ce5" class="project-image-wrapper is-next_project"><img src="../../images/_MConverter.eu_case-cover-project-image.avif" loading="eager" alt="" class="project-item-image"></div>
+                            <div id="w-node-_5967a48c-7df6-d128-ef44-90c8ef4cc3b8-83cc2ce5" class="case-study-item">
+                              <div class="text-size-medium is-project_name is-next_project">(un)fortunately</div>
+                            </div>
+                            <div id="w-node-_5967a48c-7df6-d128-ef44-90c8ef4cc3bb-83cc2ce5" class="div-flex-horizontal is--5rem">
+                              <div class="tag-text-wrapper is-project_item">
+                                <div class="square-wrap is-small">
+                                  <div class="square is-white"></div>
+                                </div>
+                                <div class="text-size-small is-expertise_section">product design</div>
+                              </div>
+                            </div>
+                          </div>
+                        </a>
+                        <link rel="prefetch" href="/pt/work/designing-mobile-first-insurance-for-everyday-digital-life">
+                      </div>
+                    </div>
+                    <div id="w-node-_5967a48c-7df6-d128-ef44-90c8ef4cc3d7-83cc2ce5" class="project-perspective is--next-_project is-breakpoint_hidden">
+                      <div class="project-content-block">
+                        <a href="../../work/designing-mobile-first-insurance-for-everyday-digital-life.html" class="project-link-wrapper w-inline-block">
+                          <div class="project-content-wrapper is--next-_project">
+                            <div id="w-node-_5967a48c-7df6-d128-ef44-90c8ef4cc3db-83cc2ce5" class="case-study-content-grid is--next-_project">
+                              <div class="case-study-item is-100">
+                                <div class="text-size-large is-case_study_name is-next_project">(coming soon)</div>
+                              </div>
+                              <div class="div-flex-horizontal is-wraping is-project_item">
+                                <div class="text-size-small is-project_item_desc">No peeking!</div>
+                              </div>
+                            </div>
+                            <div id="w-node-_5967a48c-7df6-d128-ef44-90c8ef4cc3e2-83cc2ce5" class="project-image-wrapper is-next_project"><img src="../../images/Le-Paon-Interaction-Showcase.avif" loading="lazy" alt="" class="project-item-image"></div>
+                            <div id="w-node-_5967a48c-7df6-d128-ef44-90c8ef4cc3e4-83cc2ce5" class="case-study-item">
+                              <div class="text-size-medium is-project_name is-next_project">Le paon</div>
+                            </div>
+                            <div id="w-node-_5967a48c-7df6-d128-ef44-90c8ef4cc3e7-83cc2ce5" class="div-flex-horizontal is--5rem">
+                              <div class="tag-text-wrapper is-project_item">
+                                <div class="square-wrap is-small">
+                                  <div class="square is-white"></div>
+                                </div>
+                                <div class="text-size-small is-expertise_section">product design</div>
+                              </div>
+                            </div>
+                          </div>
+                        </a>
+                        <link rel="prefetch" href="/work/designing-mobile-first-insurance-for-everyday-digital-life">
+                      </div>
+                      <div class="coming-soon-blocker">
+                        <div class="text-size-medium is-project_name">coming soon!</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="padding-global is-100 is-0">
+        <div class="container-large is-100">
+          <div class="footer-padding">
+            <div id="w-node-_5db47c9a-b574-23de-7915-600dabe1f392-abe1f38d" class="footer-top-content">
+              <div class="footer-description-wrap">
+                <div class="heading-style-h4 is-all_caps">ISSO É TUDO PESSOAL.<br></div>
+              </div>
+              <div class="footer-marquee-wrapper">
+                <div class="footer-marque-images-wrapper"><img src="../../images/flipping-head-avif.avif" loading="eager" alt="" class="footer-marquee-image"></div>
+              </div>
+              <div class="footer-social-media">
+                <div class="social-media-wrapper">
+                  <div class="code-embed-hidden w-embed w-script"><!-- 
+  COPIAR EMAIL PARA O CLIPBOARD (Webflow)
+  1. No botão (Link Block), adicione a classe "Copy Email" (o Webflow gera .copy-email).
+  2. Cole este código em Page Settings > Custom Code > Before </body> tag
+     (ou em Site Settings > Custom Code, para valer em todas as páginas).
+  Feedback ao clicar:
+  - o botão ganha a classe "is-copied" por RESET_MS (para estilizar no Webflow);
+  - um aviso (toast) aparece no rodapé da tela por TOAST_MS.
+  O código não roda dentro do Designer: teste na versão publicada/staging.
+ -->
+                    <style>
+  /* Aviso que aparece ao copiar (criado pelo script, não existe no Designer) */
+  .copy-toast {
+    position: fixed;
+    left: 50%;
+    bottom: max(1.5rem, env(safe-area-inset-bottom));
+    z-index: 100000;
+    box-sizing: border-box;
+    max-width: calc(100vw - 2rem);
+    padding: 0.625rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0rem;
+    background: rgba(20, 20, 20, 0.92);
+    color: #fff;
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.3;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 0.5rem);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .copy-toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .copy-toast { transition: none; }
+  }
+</style>
+                    <script>
+  (function () {
+    var EMAIL = 'hello@vmlb.me';
+    var SELECTOR = '.copy-email';
+    var TOAST_TEXT = 'Email copied to the clipboard!';
+    var RESET_MS = 350;  // tempo da classe is-copied no botão
+    var TOAST_MS = 3000; // tempo que o aviso fica na tela
+    var toast;
+    // Cria o aviso uma única vez; role/aria-live fazem leitores de tela anunciá-lo
+    function init() {
+      toast = document.createElement('div');
+      toast.className = 'copy-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    function showToast() {
+      clearTimeout(toast._hideTimer);
+      clearTimeout(toast._clearTimer);
+      toast.textContent = TOAST_TEXT;
+      toast.classList.add('is-visible');
+      toast._hideTimer = setTimeout(function () {
+        toast.classList.remove('is-visible');
+        // limpa o texto depois do fade-out, para não ser lido fora de hora
+        toast._clearTimer = setTimeout(function () { toast.textContent = ''; }, 300);
+      }, TOAST_MS);
+    }
+    // Plano B para navegadores sem a Clipboard API
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta);
+      return ok ? Promise.resolve() : Promise.reject();
+    }
+    function copy(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(function () {
+          return fallbackCopy(text);
+        });
+      }
+      return fallbackCopy(text);
+    }
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest(SELECTOR);
+      if (!btn) return;
+      e.preventDefault(); // cancela o mailto/"#" do link
+      copy(EMAIL).then(function () {
+        clearTimeout(btn._copyTimer);
+        btn.classList.add('is-copied');
+        btn._copyTimer = setTimeout(function () {
+          btn.classList.remove('is-copied');
+        }, RESET_MS);
+        showToast();
+      }, function () {
+        // Se a cópia falhar, mostra o email para o usuário copiar manualmente
+        window.prompt('Copy the email:', EMAIL);
+      });
+    });
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+                  </div>
+                  <a data-w-id="d02f4b07-c966-2f0b-1c24-7d46a6be9994" href="https://www.linkedin.com/in/vinícius-de-medeiros-418324220" target="_blank" class="social-link w-inline-block">
+                    <div class="social-icon-wrap"><img src="../../images/linkedin-fill.svg" loading="lazy" width="75" alt="" class="image-3"><img src="../../images/linkedin-fill_1.svg" loading="lazy" width="75" alt="" class="image-3"></div>
+                  </a>
+                  <a data-w-id="a671e769-1ab0-d05e-7728-4d25754e5f1a" href="#" class="copy-email w-inline-block">
+                    <div class="social-icon-wrap"><img src="../../images/mail-line.svg" loading="lazy" width="75" alt="" class="image-3"><img src="../../images/mail-line_1.svg" loading="lazy" width="75" alt="" class="image-3"></div>
+                  </a>
+                </div>
+                <div class="text-size-small">E se você deseja se conectar, manda um alô!</div>
+              </div>
+            </div>
+            <div id="w-node-_5db47c9a-b574-23de-7915-600dabe1f3b3-abe1f38d" class="w-layout-grid footer-grid">
+              <div id="w-node-_5db47c9a-b574-23de-7915-600dabe1f3b4-abe1f38d" class="footer-content-block">
+                <div class="footer-block">
+                  <div class="footer-text">2026</div>
+                  <a href="../../index.html" data-w-id="5db47c9a-b574-23de-7915-600dabe1f3b8" class="link-button w-inline-block">
+                    <div class="link-wrap">
+                      <div class="link-button-text is-footer">vmlb</div>
+                      <div class="link-button-text is-footer hover">LOST SOMETHING?</div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+              <div id="w-node-_5db47c9a-b574-23de-7915-600dabe1f3c7-abe1f38d" class="back-to-top-wrapper">
+                <a href="#" data-w-id="5db47c9a-b574-23de-7915-600dabe1f3c8" class="back-to-top-link w-inline-block">
+                  <div class="up-arrow w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="currentColor">
+                      <path d="M13.0001 7.82843V20H11.0001V7.82843L5.63614 13.1924L4.22192 11.7782L12.0001 4L19.7783 11.7782L18.3641 13.1924L13.0001 7.82843Z"></path>
+                    </svg></div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=6939db1d16c2b73313bb7fcb" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+  <script src="../../js/webflow.js" type="text/javascript"></script>
+  <script src="https://cdn.prod.website-files.com/gsap/3.15.0/gsap.min.js" type="text/javascript"></script>
+  <script src="https://cdn.prod.website-files.com/gsap/3.15.0/ScrollTrigger.min.js" type="text/javascript"></script>
+</body>
+</html>
