@@ -32,23 +32,7 @@
 
 @font-face {
   font-family: Rader;
-  src: url('../fonts/PPRader-Thin.ttf') format("truetype");
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Rader;
-  src: url('../fonts/PPRader-Medium.ttf') format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Rader;
-  src: url('../fonts/PPRader-Bold.ttf') format("truetype");
+  src: url('../fonts/PPRader-Bold.woff2') format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -56,41 +40,25 @@
 
 @font-face {
   font-family: Rader;
-  src: url('../fonts/PPRader-Regular.ttf') format("truetype");
+  src: url('../fonts/PPRader-Thin.woff2') format("woff2");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Rader;
+  src: url('../fonts/PPRader-Regular.woff2') format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: Mori;
-  src: url('../fonts/PPMori-Book.ttf') format("truetype");
-  font-weight: 400;
+  font-family: Rader;
+  src: url('../fonts/PPRader-Medium.woff2') format("woff2");
+  font-weight: 500;
   font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Mori;
-  src: url('../fonts/PPMori-SemiBoldItalic.ttf') format("truetype");
-  font-weight: 600;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Mori;
-  src: url('../fonts/PPMori-SemiBold.ttf') format("truetype");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Mori;
-  src: url('../fonts/PPMori-RegularItalic.ttf') format("truetype"), url('../fonts/PPMori-RegularItalic.ttf') format("truetype");
-  font-weight: 400;
-  font-style: italic;
   font-display: swap;
 }
 
@@ -10723,58 +10691,30 @@ blockquote {
 }
 @font-face {
   font-family: 'Rader';
-  src: url('../fonts/PPRader-Thin.ttf') format('truetype');
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Rader';
-  src: url('../fonts/PPRader-Medium.ttf') format('truetype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Rader';
-  src: url('../fonts/PPRader-Bold.ttf') format('truetype');
+  src: url('../fonts/PPRader-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Rader';
-  src: url('../fonts/PPRader-Regular.ttf') format('truetype');
+  src: url('../fonts/PPRader-Thin.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Rader';
+  src: url('../fonts/PPRader-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Mori';
-  src: url('../fonts/PPMori-Book.ttf') format('truetype');
-  font-weight: 400;
+  font-family: 'Rader';
+  src: url('../fonts/PPRader-Medium.woff2') format('woff2');
+  font-weight: 500;
   font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Mori';
-  src: url('../fonts/PPMori-SemiBoldItalic.ttf') format('truetype');
-  font-weight: 600;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Mori';
-  src: url('../fonts/PPMori-SemiBold.ttf') format('truetype');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Mori';
-  src: url('../fonts/PPMori-RegularItalic.ttf') format('truetype'), url('../fonts/PPMori-RegularItalic.ttf') format('truetype');
-  font-weight: 400;
-  font-style: italic;
   font-display: swap;
 }
 @font-face {
