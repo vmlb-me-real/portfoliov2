@@ -1,4 +1,4 @@
-<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Mon Dec 14 2026 17:05:18 GMT+0000 (Coordinated Universal Time)  -->
+<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Tue Dec 15 2026 17:28:45 GMT+0000 (Coordinated Universal Time)  -->
 <html data-wf-page="6b1bfa9e17f4d21743a41e64" data-wf-site="6939db1d16c2b73313bb7fcb" lang="en">
 <head>
   <meta charset="utf-8">
@@ -80,17 +80,32 @@ border-color:rgb(69, 69, 69);
     </div>
     <div class="code-embed-hidden w-embed w-script">
       <style>
+  /* Mantém a página invisível inicialmente apenas quando o JS estiver ativo */
+  html.locale-transitioning body {
+    opacity: 0;
+  }
+  body {
+    transition: opacity 0.25s ease-in-out;
+  }
   a[data-locale][aria-current="page"] {
     pointer-events: none;
     cursor: default;
-    opacity: 50%
+    opacity: 50%;
     /* adicione aqui a cor ou opacidade que o botão tinha */
   }
 </style>
       <script>
+  // Executa imediatamente antes da renderização para evitar o flash inicial
+  document.documentElement.classList.add('locale-transitioning');
+</script>
+      <script>
 (function () {
   // Se a home em português não puder ser /pt, troque aqui (ex.: '/pt/inicio')
   var PT_HOME = '/pt/home';
+  var FADE_DURATION = 250; // Deve bater com o tempo da transition no CSS (em ms)
+  function revealPage() {
+    document.documentElement.classList.remove('locale-transitioning');
+  }
   function init() {
     var path = location.pathname.replace(/\/+$/, '') || '/';
     var isPT = path === '/pt' || path.indexOf('/pt/') === 0;
@@ -107,11 +122,35 @@ border-color:rgb(69, 69, 69);
       a.classList.toggle('is-current', active);
       if (active) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
-      a.setAttribute('href', lang === 'pt' ? ptPath : enPath);
+      var targetUrl = lang === 'pt' ? ptPath : enPath;
+      a.setAttribute('href', targetUrl);
       var lottie = a.querySelector('.globe-lottie, [data-animation-type="lottie"]');
       if (lottie) lottie.style.setProperty('display', active ? 'block' : 'none', 'important');
+      // Fade-out ao clicar para trocar de idioma
+      a.addEventListener('click', function (e) {
+        // Ignora se já estiver ativo ou se o usuário abriu em nova aba (Ctrl/Cmd + clique)
+        if (active || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        document.documentElement.classList.add('locale-transitioning');
+        setTimeout(function () {
+          window.location.href = targetUrl;
+        }, FADE_DURATION);
+      });
     });
+    // Aguarda as fontes carregarem para fazer o fade-in (com timeout máximo de 800ms)
+    if (document.fonts && document.fonts.ready) {
+      Promise.race([
+        document.fonts.ready,
+        new Promise(function (resolve) { setTimeout(resolve, 800); })
+      ]).then(revealPage);
+    } else {
+      revealPage();
+    }
   }
+  // Garante que a página apareça se o usuário usar o botão "Voltar" do navegador (bfcache)
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) revealPage();
+  });
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
@@ -364,7 +403,7 @@ border-color:rgb(69, 69, 69);
                       <div class="cv-tab-master-wrapper">
                         <div class="cv-image_wrapper">
                           <div class="cv_blur_wrapper">
-                            <a href="../images/logotype2.svg" target="_blank" class="nav-link is-download_cv_button w-inline-block">
+                            <a href="../documents/PT-cv-vinicius-de-medeiros-2026.pdf" target="_blank" class="nav-link is-download_cv_button w-inline-block">
                               <div class="icon-1x1-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="currentColor">
                                   <path d="M13.0001 16.1716L18.3641 10.8076L19.7783 12.2218L12.0001 20L4.22192 12.2218L5.63614 10.8076L11.0001 16.1716V4H13.0001V16.1716Z"></path>
                                 </svg></div>
@@ -374,8 +413,8 @@ border-color:rgb(69, 69, 69);
                               </div>
                             </a>
                           </div>
-                          <div class="cv-image-main-wrapper"><img sizes="(max-width: 479px) 85vw, (max-width: 767px) 88vw, (max-width: 1279px) 87vw, 960px" srcset="../images/cv-vinicius-de-medeiros-modernselfv2-2026-12-10_page-0001-p-500.jpg 500w, ../images/cv-vinicius-de-medeiros-modernselfv2-2026-12-10_page-0001-p-800.jpg 800w, ../images/cv-vinicius-de-medeiros-modernselfv2-2026-12-10_page-0001-p-1080.jpg 1080w, ../images/cv-vinicius-de-medeiros-modernselfv2-2026-12-10_page-0001-p-1600.jpg 1600w, ../images/cv-vinicius-de-medeiros-modernselfv2-2026-12-10_page-0001-p-2000.jpg 2000w, ../images/cv-vinicius-de-medeiros-modernselfv2-2026-12-10_page-0001.jpg 2479w" alt="" src="../images/cv-vinicius-de-medeiros-modernselfv2-2026-12-10_page-0001.jpg" loading="lazy" class="cv-image-main"></div>
-                          <div class="cv-image-main-wrapper"><img sizes="(max-width: 479px) 85vw, (max-width: 767px) 88vw, (max-width: 1279px) 87vw, 960px" srcset="../images/cv-vinicius-de-medeiros-modernselfv2-2026-12-10_page-0002-p-500.jpg 500w, ../images/cv-vinicius-de-medeiros-modernselfv2-2026-12-10_page-0002-p-800.jpg 800w, ../images/cv-vinicius-de-medeiros-modernselfv2-2026-12-10_page-0002-p-1080.jpg 1080w, ../images/cv-vinicius-de-medeiros-modernselfv2-2026-12-10_page-0002-p-1600.jpg 1600w, ../images/cv-vinicius-de-medeiros-modernselfv2-2026-12-10_page-0002-p-2000.jpg 2000w, ../images/cv-vinicius-de-medeiros-modernselfv2-2026-12-10_page-0002.jpg 2479w" alt="" src="../images/cv-vinicius-de-medeiros-modernselfv2-2026-12-10_page-0002.jpg" loading="lazy" class="cv-image-main"></div>
+                          <div class="cv-image-main-wrapper"><img sizes="(max-width: 479px) 85vw, (max-width: 767px) 88vw, (max-width: 1279px) 87vw, 960px" srcset="../images/PT-cv-vinicius-de-medeiros-2026_page-0001.avif 500w, ../images/PT-cv-vinicius-de-medeiros-2026_page-0001.avif 800w, ../images/PT-cv-vinicius-de-medeiros-2026_page-0001.avif 1080w, ../images/PT-cv-vinicius-de-medeiros-2026_page-0001.avif 1600w, ../images/PT-cv-vinicius-de-medeiros-2026_page-0001.avif 2000w, ../images/PT-cv-vinicius-de-medeiros-2026_page-0001.avif 2479w" alt="" src="../images/PT-cv-vinicius-de-medeiros-2026_page-0001.avif" loading="eager" class="cv-image-main"></div>
+                          <div class="cv-image-main-wrapper"><img sizes="(max-width: 479px) 85vw, (max-width: 767px) 88vw, (max-width: 1279px) 87vw, 960px" srcset="../images/PT-cv-vinicius-de-medeiros-2026_page-0002.avif 500w, ../images/PT-cv-vinicius-de-medeiros-2026_page-0002.avif 800w, ../images/PT-cv-vinicius-de-medeiros-2026_page-0002.avif 1080w, ../images/PT-cv-vinicius-de-medeiros-2026_page-0002.avif 1600w, ../images/PT-cv-vinicius-de-medeiros-2026_page-0002.avif 2000w, ../images/PT-cv-vinicius-de-medeiros-2026_page-0002.avif 2479w" alt="" src="../images/PT-cv-vinicius-de-medeiros-2026_page-0002.avif" loading="eager" class="cv-image-main"></div>
                         </div>
                       </div>
                     </div>
@@ -383,7 +422,7 @@ border-color:rgb(69, 69, 69);
                       <div class="cv-tab-master-wrapper">
                         <div class="cv-image_wrapper">
                           <div class="cv_blur_wrapper">
-                            <a href="../images/logotype2.svg" target="_blank" class="nav-link is-download_cv_button w-inline-block">
+                            <a href="../documents/EN-cv-vinicius-de-medeiros-2026.pdf" target="_blank" class="nav-link is-download_cv_button w-inline-block">
                               <div class="icon-1x1-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="currentColor">
                                   <path d="M13.0001 16.1716L18.3641 10.8076L19.7783 12.2218L12.0001 20L4.22192 12.2218L5.63614 10.8076L11.0001 16.1716V4H13.0001V16.1716Z"></path>
                                 </svg></div>
@@ -392,7 +431,9 @@ border-color:rgb(69, 69, 69);
                                 <div class="nav-text is-hover is-cv">.PDF</div>
                               </div>
                             </a>
-                          </div><img sizes="(max-width: 479px) 85vw, (max-width: 767px) 88vw, (max-width: 1279px) 87vw, 960px" srcset="../images/2c6bde0cabbcf1f2192623e589109418_dgm-adp-apl_modal-p-500.avif 500w, ../images/2c6bde0cabbcf1f2192623e589109418_dgm-adp-apl_modal-p-800.avif 800w, ../images/2c6bde0cabbcf1f2192623e589109418_dgm-adp-apl_modal-p-1080.avif 1080w, ../images/2c6bde0cabbcf1f2192623e589109418_dgm-adp-apl_modal-p-1600.avif 1600w, ../images/dgm-adp-apl_modal.avif 1680w" alt="" src="../images/dgm-adp-apl_modal.avif" loading="lazy" class="cv-image-main">
+                          </div>
+                          <div class="cv-image-main-wrapper"><img sizes="(max-width: 479px) 85vw, (max-width: 767px) 88vw, (max-width: 1279px) 87vw, 960px" srcset="../images/EN-cv-vinicius-de-medeiros-2026_page-0001.avif 500w, ../images/EN-cv-vinicius-de-medeiros-2026_page-0001.avif 800w, ../images/EN-cv-vinicius-de-medeiros-2026_page-0001.avif 1080w, ../images/EN-cv-vinicius-de-medeiros-2026_page-0001.avif 1600w, ../images/EN-cv-vinicius-de-medeiros-2026_page-0001.avif 2000w, ../images/EN-cv-vinicius-de-medeiros-2026_page-0001.avif 2479w" alt="" src="../images/EN-cv-vinicius-de-medeiros-2026_page-0001.avif" loading="eager" class="cv-image-main"></div>
+                          <div class="cv-image-main-wrapper"><img sizes="(max-width: 479px) 85vw, (max-width: 767px) 88vw, (max-width: 1279px) 87vw, 960px" srcset="../images/EN-cv-vinicius-de-medeiros-2026_page-0002.avif 500w, ../images/EN-cv-vinicius-de-medeiros-2026_page-0002.avif 800w, ../images/EN-cv-vinicius-de-medeiros-2026_page-0002.avif 1080w, ../images/EN-cv-vinicius-de-medeiros-2026_page-0002.avif 1600w, ../images/EN-cv-vinicius-de-medeiros-2026_page-0002.avif 2000w, ../images/EN-cv-vinicius-de-medeiros-2026_page-0002.avif 2479w" alt="" src="../images/EN-cv-vinicius-de-medeiros-2026_page-0002.avif" loading="lazy" class="cv-image-main"></div>
                         </div>
                       </div>
                     </div>

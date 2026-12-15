@@ -1,4 +1,4 @@
-<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Mon Dec 14 2026 17:05:18 GMT+0000 (Coordinated Universal Time)  -->
+<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Tue Dec 15 2026 17:28:45 GMT+0000 (Coordinated Universal Time)  -->
 <html data-wf-page="6939db1e16c2b73313bb801f" data-wf-site="6939db1d16c2b73313bb7fcb" lang="en">
 <head>
   <meta charset="utf-8">
@@ -80,17 +80,32 @@ border-color:rgb(69, 69, 69);
     </div>
     <div class="code-embed-hidden w-embed w-script">
       <style>
+  /* Mantém a página invisível inicialmente apenas quando o JS estiver ativo */
+  html.locale-transitioning body {
+    opacity: 0;
+  }
+  body {
+    transition: opacity 0.25s ease-in-out;
+  }
   a[data-locale][aria-current="page"] {
     pointer-events: none;
     cursor: default;
-    opacity: 50%
+    opacity: 50%;
     /* adicione aqui a cor ou opacidade que o botão tinha */
   }
 </style>
       <script>
+  // Executa imediatamente antes da renderização para evitar o flash inicial
+  document.documentElement.classList.add('locale-transitioning');
+</script>
+      <script>
 (function () {
   // Se a home em português não puder ser /pt, troque aqui (ex.: '/pt/inicio')
   var PT_HOME = '/pt/home';
+  var FADE_DURATION = 250; // Deve bater com o tempo da transition no CSS (em ms)
+  function revealPage() {
+    document.documentElement.classList.remove('locale-transitioning');
+  }
   function init() {
     var path = location.pathname.replace(/\/+$/, '') || '/';
     var isPT = path === '/pt' || path.indexOf('/pt/') === 0;
@@ -107,11 +122,35 @@ border-color:rgb(69, 69, 69);
       a.classList.toggle('is-current', active);
       if (active) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
-      a.setAttribute('href', lang === 'pt' ? ptPath : enPath);
+      var targetUrl = lang === 'pt' ? ptPath : enPath;
+      a.setAttribute('href', targetUrl);
       var lottie = a.querySelector('.globe-lottie, [data-animation-type="lottie"]');
       if (lottie) lottie.style.setProperty('display', active ? 'block' : 'none', 'important');
+      // Fade-out ao clicar para trocar de idioma
+      a.addEventListener('click', function (e) {
+        // Ignora se já estiver ativo ou se o usuário abriu em nova aba (Ctrl/Cmd + clique)
+        if (active || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        document.documentElement.classList.add('locale-transitioning');
+        setTimeout(function () {
+          window.location.href = targetUrl;
+        }, FADE_DURATION);
+      });
     });
+    // Aguarda as fontes carregarem para fazer o fade-in (com timeout máximo de 800ms)
+    if (document.fonts && document.fonts.ready) {
+      Promise.race([
+        document.fonts.ready,
+        new Promise(function (resolve) { setTimeout(resolve, 800); })
+      ]).then(revealPage);
+    } else {
+      revealPage();
+    }
   }
+  // Garante que a página apareça se o usuário usar o botão "Voltar" do navegador (bfcache)
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) revealPage();
+  });
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
@@ -208,13 +247,13 @@ border-color:rgb(69, 69, 69);
                     </a>
                   </div>
                   <div class="nav-link-overflow">
-                    <a href="contact.html" aria-current="page" class="nav-link w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba is-right w-inline-block w--current">
+                    <a href="cv.html" class="nav-link w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba is-right w-inline-block">
                       <div class="nav-link-block">
                         <div class="nav-text is-thin w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">CV</div>
                         <div class="nav-text is-hover w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba">CV</div>
                       </div>
                     </a>
-                    <link rel="prefetch" href="/contact">
+                    <link rel="prefetch" href="/cv">
                   </div>
                   <div data-hover="true" data-delay="800" data-w-id="8680b11d-db7e-36ab-83b3-0a1d95f259f3" class="dropdown_cv w-variant-9b12bf80-88a3-7442-c3eb-b204b7e332ba w-dropdown">
                     <div class="dropdown-toggle w-dropdown-toggle">

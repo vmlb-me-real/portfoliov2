@@ -2682,6 +2682,10 @@ blockquote {
   overflow: visible;
 }
 
+.overflow-wrap.is-page_title {
+  flex-flow: column;
+}
+
 .text-item-horizontal {
   grid-column-gap: var(--_sizes---spacer--xsmall);
   grid-row-gap: var(--_sizes---spacer--xsmall);
