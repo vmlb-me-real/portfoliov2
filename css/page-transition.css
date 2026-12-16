@@ -1,0 +1,24 @@
+:root {
+  --page-transition-duration: 750ms;
+}
+
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background-color: var(--background-color--primary-background, #070707);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--page-transition-duration) ease-in-out;
+}
+
+html.page-transitioning::before {
+  opacity: 1;
+}
+
+a[data-locale][aria-current="page"] {
+  pointer-events: none;
+  cursor: default;
+  opacity: 50%;
+}
