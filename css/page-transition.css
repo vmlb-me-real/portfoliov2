@@ -2,12 +2,19 @@
   --page-transition-duration: 750ms;
 }
 
-body {
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background-color: var(--background-color--primary-background, #070707);
+  opacity: 0;
+  pointer-events: none;
   transition: opacity var(--page-transition-duration) ease-in-out;
 }
 
-html.page-transitioning body {
-  opacity: 0;
+html.page-transitioning::before {
+  opacity: 1;
 }
 
 a[data-locale][aria-current="page"] {
