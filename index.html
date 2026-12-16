@@ -159,7 +159,7 @@ tl.to(".loader_progress", {
     opacity: 0;
   }
   body {
-    transition: opacity 1s ease-in-out;
+    transition: opacity .75s ease-in-out;
   }
   a[data-locale][aria-current="page"] {
     pointer-events: none;
@@ -176,7 +176,7 @@ tl.to(".loader_progress", {
 (function () {
   // Se a home em português não puder ser /pt, troque aqui (ex.: '/pt/inicio')
   var PT_HOME = '/pt/home';
-  var FADE_DURATION = 250; // Deve bater com o tempo da transition no CSS (em ms)
+  var FADE_DURATION = 750; // Deve bater com o tempo da transition no CSS (em ms)
   function revealPage() {
     document.documentElement.classList.remove('locale-transitioning');
   }
