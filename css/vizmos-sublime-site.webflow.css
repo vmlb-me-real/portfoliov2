@@ -2623,7 +2623,7 @@ blockquote {
   place-content: center;
   align-items: center;
   width: 100%;
-  max-width: 90dvw;
+  max-width: 85dvw;
   margin-left: auto;
   margin-right: auto;
   display: flex;
@@ -2638,6 +2638,11 @@ blockquote {
   display: flex;
   position: relative;
   overflow: hidden;
+}
+
+.text-wrapper .overflow-wrap {
+  grid-column-gap: var(--_sizes---fixed--0-75rem);
+  grid-row-gap: var(--_sizes---fixed--0-75rem);
 }
 
 .overflow-wrap.is-flex {
@@ -6768,8 +6773,8 @@ blockquote {
   }
 
   .text-wrapper {
-    grid-column-gap: 1vw;
-    grid-row-gap: 2vw;
+    grid-column-gap: var(--_sizes---fixed--0-75rem);
+    grid-row-gap: var(--_sizes---fixed--0-75rem);
   }
 
   .overflow-wrap {
@@ -7744,8 +7749,8 @@ blockquote {
   }
 
   .text-wrapper {
-    grid-column-gap: 1vw;
-    grid-row-gap: 1vw;
+    grid-column-gap: var(--_sizes---fixed--0-75rem);
+    grid-row-gap: var(--_sizes---fixed--0-75rem);
   }
 
   .text-item-horizontal {
