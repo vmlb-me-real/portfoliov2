@@ -10,6 +10,8 @@
   <link href="css/normalize.css" rel="stylesheet" type="text/css">
   <link href="css/webflow.css" rel="stylesheet" type="text/css">
   <link href="css/vizmos-sublime-site.webflow.css" rel="stylesheet" type="text/css">
+  <link href="/css/page-transition.css" rel="stylesheet" type="text/css">
+  <script src="/js/page-transition.js"></script>
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous">
   <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript"></script>
@@ -81,87 +83,6 @@ border-color:rgb(69, 69, 69);
           <div class="nav-text is-hover is-locale">PT</div>
         </div>
       </a>
-    </div>
-    <div class="code-embed-hidden w-embed w-script">
-      <style>
-  /* Mantém a página invisível inicialmente apenas quando o JS estiver ativo */
-  html.locale-transitioning body {
-    opacity: 0;
-  }
-  body {
-    transition: opacity .75s ease-in-out;
-  }
-  a[data-locale][aria-current="page"] {
-    pointer-events: none;
-    cursor: default;
-    opacity: 50%;
-    /* adicione aqui a cor ou opacidade que o botão tinha */
-  }
-</style>
-      <script>
-  // Executa imediatamente antes da renderização para evitar o flash inicial
-  document.documentElement.classList.add('locale-transitioning');
-</script>
-      <script>
-(function () {
-  // Se a home em português não puder ser /pt, troque aqui (ex.: '/pt/inicio')
-  var PT_HOME = '/pt/home';
-  var FADE_DURATION = 750; // Deve bater com o tempo da transition no CSS (em ms)
-  function revealPage() {
-    document.documentElement.classList.remove('locale-transitioning');
-  }
-  function init() {
-    var path = location.pathname.replace(/\/+$/, '') || '/';
-    var isPT = path === '/pt' || path.indexOf('/pt/') === 0;
-    var current = isPT ? 'pt' : 'en';
-    document.documentElement.lang = isPT ? 'pt-BR' : 'en';
-    // Página equivalente em cada idioma
-    var enPath = isPT
-      ? (path === PT_HOME || path === '/pt' ? '/' : (path.replace(/^\/pt/, '') || '/'))
-      : path;
-    var ptPath = isPT ? path : (path === '/' ? PT_HOME : '/pt' + path);
-    document.querySelectorAll('a[data-locale]').forEach(function (a) {
-      var lang = a.getAttribute('data-locale');
-      var active = lang === current;
-      a.classList.toggle('is-current', active);
-      if (active) a.setAttribute('aria-current', 'page');
-      else a.removeAttribute('aria-current');
-      var targetUrl = lang === 'pt' ? ptPath : enPath;
-      a.setAttribute('href', targetUrl);
-      var lottie = a.querySelector('.globe-lottie, [data-animation-type="lottie"]');
-      if (lottie) lottie.style.setProperty('display', active ? 'block' : 'none', 'important');
-      // Fade-out ao clicar para trocar de idioma
-      a.addEventListener('click', function (e) {
-        // Ignora se já estiver ativo ou se o usuário abriu em nova aba (Ctrl/Cmd + clique)
-        if (active || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-        e.preventDefault();
-        document.documentElement.classList.add('locale-transitioning');
-        setTimeout(function () {
-          window.location.href = targetUrl;
-        }, FADE_DURATION);
-      });
-    });
-    // Aguarda as fontes carregarem para fazer o fade-in (com timeout máximo de 800ms)
-    if (document.fonts && document.fonts.ready) {
-      Promise.race([
-        document.fonts.ready,
-        new Promise(function (resolve) { setTimeout(resolve, 800); })
-      ]).then(revealPage);
-    } else {
-      revealPage();
-    }
-  }
-  // Garante que a página apareça se o usuário usar o botão "Voltar" do navegador (bfcache)
-  window.addEventListener('pageshow', function (e) {
-    if (e.persisted) revealPage();
-  });
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-})();
-</script>
     </div>
   </div>
   <a data-wf--logo--variant="logo-2" href="index.html" class="logo-fixed_wrapper w-variant-1767e9c0-d710-88c8-451a-51b7caa5f291 w-inline-block"><img loading="lazy" src="images/logotype1.svg" alt="" class="logo w-variant-1767e9c0-d710-88c8-451a-51b7caa5f291"><img loading="lazy" src="images/logotype2.svg" alt="" class="logo w-variant-1767e9c0-d710-88c8-451a-51b7caa5f291 is-secondary"></a>
