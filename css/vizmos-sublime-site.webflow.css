@@ -76,7 +76,7 @@
   --primary-color--white: white;
   --_typography---font-weight--regular: 400;
   --_typography---font-family--primary-font: Rader, Impact, sans-serif;
-  --_typography---h1--font-size: var(--_sizes---special-sizes--9vw);
+  --_typography---h1--font-size: var(--_sizes---special-sizes--8vwUpdated);
   --_typography---h1--line-height: 110%;
   --_typography---h2--font-size: var(--_sizes---fixed--9rem);
   --_typography---h2--line-height: 100%;
@@ -125,7 +125,7 @@
   --_typography---h1--letter-spacing: .1rem;
   --_typography---h6--letter-spacing: .025rem;
   --primary-color--black: #070707;
-  --_sizes---special-sizes--9vw: 9vw;
+  --_sizes---special-sizes--8vwUpdated: 8vw;
   --_sizes---fixed--1-125rem: 1.125rem;
   --_sizes---fixed--2-5rem: 2.5rem;
   --black-background-blur: #0807074d;
@@ -2222,7 +2222,7 @@ blockquote {
 }
 
 .header-title {
-  height: var(--_sizes---special-sizes--9vw);
+  height: var(--_sizes---special-sizes--8vwUpdated);
   color: var(--primary-color--white);
   font-size: var(--_typography---h1--font-size);
   letter-spacing: 1px;
@@ -4181,7 +4181,7 @@ blockquote {
 }
 
 .header-title-wrapper {
-  height: var(--_sizes---special-sizes--9vw);
+  height: var(--_sizes---special-sizes--8vwUpdated);
   perspective-origin: 50%;
   overflow: hidden;
   transform: rotate(0) perspective(1000px);
@@ -5343,7 +5343,7 @@ blockquote {
     --_sizes---border-radius--xxlarge: 1.5rem;
     --_sizes---spacer--xxsmall: .25rem;
     --_sizes---fixed--1-25rem: 1.25rem;
-    --_sizes---special-sizes--9vw: 9vw;
+    --_sizes---special-sizes--8vwUpdated: 8vw;
     --_sizes---fixed--1-125rem: 1.125rem;
     --_sizes---fixed--2-5rem: 2.5rem;
     --_sizes---fixed--4rem: 4rem;
@@ -5397,7 +5397,7 @@ blockquote {
     --_typography---font-family--secondary-font: "Geist Variable", Arial, sans-serif;
     --_typography---font-weight--regular: 400;
     --_typography---font-family--primary-font: Rader, Impact, sans-serif;
-    --_typography---h1--font-size: var(--_sizes---special-sizes--9vw);
+    --_typography---h1--font-size: var(--_sizes---special-sizes--8vwUpdated);
     --_typography---h1--line-height: 110%;
     --_typography---h2--font-size: var(--_sizes---fixed--6rem);
     --_typography---h2--line-height: 100%;
@@ -6182,7 +6182,7 @@ blockquote {
     --_sizes---border-radius--xxlarge: 1.5rem;
     --_sizes---spacer--xxsmall: .25rem;
     --_sizes---fixed--1-25rem: 1.25rem;
-    --_sizes---special-sizes--9vw: 9vw;
+    --_sizes---special-sizes--8vwUpdated: 8vw;
     --_sizes---fixed--1-125rem: 1.125rem;
     --_sizes---fixed--2-5rem: 2.5rem;
     --_sizes---fixed--4rem: 4rem;
@@ -6236,7 +6236,7 @@ blockquote {
     --_typography---font-family--secondary-font: "Geist Variable", Arial, sans-serif;
     --_typography---font-weight--regular: 400;
     --_typography---font-family--primary-font: Rader, Impact, sans-serif;
-    --_typography---h1--font-size: var(--_sizes---special-sizes--9vw);
+    --_typography---h1--font-size: var(--_sizes---special-sizes--8vwUpdated);
     --_typography---h1--line-height: 110%;
     --_typography---h2--font-size: var(--_sizes---fixed--4rem);
     --_typography---h2--line-height: 100%;
@@ -7371,7 +7371,7 @@ blockquote {
     --_sizes---border-radius--xxlarge: 1.5rem;
     --_sizes---spacer--xxsmall: .25rem;
     --_sizes---fixed--1-25rem: 1.25rem;
-    --_sizes---special-sizes--9vw: 9vw;
+    --_sizes---special-sizes--8vwUpdated: 8vw;
     --_sizes---fixed--1-125rem: 1.125rem;
     --_sizes---fixed--2-5rem: 2.5rem;
     --_sizes---fixed--4rem: 4rem;
@@ -7425,7 +7425,7 @@ blockquote {
     --_typography---font-family--secondary-font: "Geist Variable", Arial, sans-serif;
     --_typography---font-weight--regular: 400;
     --_typography---font-family--primary-font: Rader, Impact, sans-serif;
-    --_typography---h1--font-size: var(--_sizes---special-sizes--9vw);
+    --_typography---h1--font-size: var(--_sizes---special-sizes--8vwUpdated);
     --_typography---h1--line-height: 110%;
     --_typography---h2--font-size: var(--_sizes---fixed--3rem);
     --_typography---h2--line-height: 100%;
