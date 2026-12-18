@@ -127,7 +127,7 @@
     root.classList.remove(transitionClass);
   }
 
-  // Recalcula os sliders sem alterar o slide atual quando imagens carregam.
+  // Recalcula os sliders após Webflow, imagens, fontes e layout estabilizarem.
   function initializeSliderRedraw() {
     var webflow = window.Webflow;
     if (!webflow || typeof webflow.require !== 'function') {
@@ -139,7 +139,63 @@
       return;
     }
 
-    var redrawTimeout;
+    var redrawTimeout = null;
+    var layoutFramesPending = false;
+
+    function scheduleRedraw() {
+      if (redrawTimeout !== null) {
+        window.clearTimeout(redrawTimeout);
+      }
+
+      redrawTimeout = window.setTimeout(function () {
+        redrawTimeout = null;
+        slider.redraw();
+      }, 100);
+    }
+
+    function requestAnimationFrame(callback) {
+      if (typeof window.requestAnimationFrame === 'function') {
+        window.requestAnimationFrame(callback);
+      } else {
+        window.setTimeout(callback, 0);
+      }
+    }
+
+    function redrawAfterLayout() {
+      if (layoutFramesPending) {
+        return;
+      }
+
+      layoutFramesPending = true;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          layoutFramesPending = false;
+          scheduleRedraw();
+        });
+      });
+    }
+
+    function redrawAfterImageDecode(image) {
+      if (typeof image.decode !== 'function') {
+        redrawAfterLayout();
+        return;
+      }
+
+      var decodePromise;
+      try {
+        decodePromise = image.decode();
+      } catch (error) {
+        redrawAfterLayout();
+        return;
+      }
+
+      if (decodePromise && typeof decodePromise.then === 'function') {
+        decodePromise.then(redrawAfterLayout, redrawAfterLayout);
+      } else {
+        redrawAfterLayout();
+      }
+    }
+
     document.addEventListener('load', function (event) {
       var image = event.target;
       if (!image || image.tagName !== 'IMG' || !image.closest ||
@@ -147,11 +203,26 @@
         return;
       }
 
-      window.clearTimeout(redrawTimeout);
-      redrawTimeout = window.setTimeout(slider.redraw, 100);
+      redrawAfterImageDecode(image);
     }, true);
 
-    slider.redraw();
+    window.addEventListener('load', redrawAfterLayout, { once: true });
+    if (document.readyState === 'complete') {
+      redrawAfterLayout();
+    }
+
+    if (document.fonts && document.fonts.ready &&
+        typeof document.fonts.ready.then === 'function') {
+      document.fonts.ready.then(redrawAfterLayout, redrawAfterLayout);
+    }
+
+    document.querySelectorAll('.w-slider img').forEach(function (image) {
+      if (image.complete) {
+        redrawAfterImageDecode(image);
+      }
+    });
+
+    redrawAfterLayout();
   }
 
   var webflow = window.Webflow || [];
