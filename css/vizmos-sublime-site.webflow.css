@@ -2736,6 +2736,16 @@ blockquote {
   background-color: var(--primary-color--black);
 }
 
+html[data-wf-page="6939db1e16c2b73313bb801c"] .image-toogle-block > .alternate-image,
+html[data-wf-page="6b1ac862f40c807600a6e011"] .image-toogle-block > .alternate-image {
+  display: none;
+}
+
+html[data-wf-page="6939db1e16c2b73313bb801c"] .image-toogle-block > .alternate-image._01,
+html[data-wf-page="6b1ac862f40c807600a6e011"] .image-toogle-block > .alternate-image._01 {
+  display: block;
+}
+
 .square-wrap {
   justify-content: center;
   align-items: center;
