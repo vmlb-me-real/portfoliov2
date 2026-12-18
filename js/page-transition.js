@@ -127,6 +127,39 @@
     root.classList.remove(transitionClass);
   }
 
+  // Recalcula os sliders sem alterar o slide atual quando imagens carregam.
+  function initializeSliderRedraw() {
+    var webflow = window.Webflow;
+    if (!webflow || typeof webflow.require !== 'function') {
+      return;
+    }
+
+    var slider = webflow.require('slider');
+    if (!slider || typeof slider.redraw !== 'function') {
+      return;
+    }
+
+    var redrawTimeout;
+    document.addEventListener('load', function (event) {
+      var image = event.target;
+      if (!image || image.tagName !== 'IMG' || !image.closest ||
+          !image.closest('.w-slider')) {
+        return;
+      }
+
+      window.clearTimeout(redrawTimeout);
+      redrawTimeout = window.setTimeout(slider.redraw, 100);
+    }, true);
+
+    slider.redraw();
+  }
+
+  var webflow = window.Webflow || [];
+  if (typeof webflow.push === 'function') {
+    webflow.push(initializeSliderRedraw);
+    window.Webflow = webflow;
+  }
+
   // Registra a navegação compartilhada e restaura a página ao voltar pelo bfcache.
   document.addEventListener('click', handleDocumentClick);
   window.addEventListener('pageshow', function (event) {
