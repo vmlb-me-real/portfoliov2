@@ -142,15 +142,15 @@
     var redrawTimeout = null;
     var layoutFramesPending = false;
     var lastRedrawGeometry = null;
-    var projectSliders = Array.prototype.slice.call(
-      document.querySelectorAll('.project-slider')
+    var nativeSliders = Array.prototype.slice.call(
+      document.querySelectorAll('.w-slider')
     );
 
     function getGeometrySignature() {
-      return projectSliders.map(function (projectSlider) {
-        var elements = [projectSlider].concat(
+      return nativeSliders.map(function (nativeSlider) {
+        var elements = [nativeSlider].concat(
           Array.prototype.slice.call(
-            projectSlider.querySelectorAll('.w-slider-mask, .w-slide')
+            nativeSlider.querySelectorAll('.w-slider-mask, .w-slide')
           )
         );
 
@@ -246,9 +246,9 @@
         scheduleRedraw();
       });
 
-      projectSliders.forEach(function (projectSlider) {
-        resizeObserver.observe(projectSlider);
-        var mask = projectSlider.querySelector('.w-slider-mask');
+      nativeSliders.forEach(function (nativeSlider) {
+        resizeObserver.observe(nativeSlider);
+        var mask = nativeSlider.querySelector('.w-slider-mask');
         if (mask) {
           resizeObserver.observe(mask);
         }
