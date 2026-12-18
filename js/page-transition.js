@@ -141,6 +141,25 @@
 
     var redrawTimeout = null;
     var layoutFramesPending = false;
+    var lastRedrawGeometry = null;
+    var projectSliders = Array.prototype.slice.call(
+      document.querySelectorAll('.project-slider')
+    );
+
+    function getGeometrySignature() {
+      return projectSliders.map(function (projectSlider) {
+        var elements = [projectSlider].concat(
+          Array.prototype.slice.call(
+            projectSlider.querySelectorAll('.w-slider-mask, .w-slide')
+          )
+        );
+
+        return elements.map(function (element) {
+          var rect = element.getBoundingClientRect();
+          return rect.width.toFixed(2) + 'x' + rect.height.toFixed(2);
+        }).join(',');
+      }).join('|');
+    }
 
     function scheduleRedraw() {
       if (redrawTimeout !== null) {
@@ -149,6 +168,12 @@
 
       redrawTimeout = window.setTimeout(function () {
         redrawTimeout = null;
+        var geometry = getGeometrySignature();
+        if (geometry === lastRedrawGeometry) {
+          return;
+        }
+
+        lastRedrawGeometry = geometry;
         slider.redraw();
       }, 100);
     }
@@ -214,6 +239,22 @@
     if (document.fonts && document.fonts.ready &&
         typeof document.fonts.ready.then === 'function') {
       document.fonts.ready.then(redrawAfterLayout, redrawAfterLayout);
+    }
+
+    if (typeof window.ResizeObserver === 'function') {
+      var resizeObserver = new window.ResizeObserver(function () {
+        scheduleRedraw();
+      });
+
+      projectSliders.forEach(function (projectSlider) {
+        resizeObserver.observe(projectSlider);
+        var mask = projectSlider.querySelector('.w-slider-mask');
+        if (mask) {
+          resizeObserver.observe(mask);
+        }
+      });
+    } else {
+      window.addEventListener('resize', redrawAfterLayout);
     }
 
     document.querySelectorAll('.w-slider img').forEach(function (image) {
