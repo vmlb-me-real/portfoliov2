@@ -127,6 +127,151 @@
     root.classList.remove(transitionClass);
   }
 
+  // Recalcula os sliders após Webflow, imagens, fontes e layout estabilizarem.
+  function initializeSliderRedraw() {
+    var webflow = window.Webflow;
+    if (!webflow || typeof webflow.require !== 'function') {
+      return;
+    }
+
+    var slider = webflow.require('slider');
+    if (!slider || typeof slider.redraw !== 'function') {
+      return;
+    }
+
+    var redrawTimeout = null;
+    var layoutFramesPending = false;
+    var lastRedrawGeometry = null;
+    var nativeSliders = Array.prototype.slice.call(
+      document.querySelectorAll('.w-slider')
+    );
+
+    function getGeometrySignature() {
+      return nativeSliders.map(function (nativeSlider) {
+        var elements = [nativeSlider].concat(
+          Array.prototype.slice.call(
+            nativeSlider.querySelectorAll('.w-slider-mask, .w-slide')
+          )
+        );
+
+        return elements.map(function (element) {
+          var rect = element.getBoundingClientRect();
+          return rect.width.toFixed(2) + 'x' + rect.height.toFixed(2);
+        }).join(',');
+      }).join('|');
+    }
+
+    function scheduleRedraw() {
+      if (redrawTimeout !== null) {
+        window.clearTimeout(redrawTimeout);
+      }
+
+      redrawTimeout = window.setTimeout(function () {
+        redrawTimeout = null;
+        var geometry = getGeometrySignature();
+        if (geometry === lastRedrawGeometry) {
+          return;
+        }
+
+        lastRedrawGeometry = geometry;
+        slider.redraw();
+      }, 100);
+    }
+
+    function requestAnimationFrame(callback) {
+      if (typeof window.requestAnimationFrame === 'function') {
+        window.requestAnimationFrame(callback);
+      } else {
+        window.setTimeout(callback, 0);
+      }
+    }
+
+    function redrawAfterLayout() {
+      if (layoutFramesPending) {
+        return;
+      }
+
+      layoutFramesPending = true;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          layoutFramesPending = false;
+          scheduleRedraw();
+        });
+      });
+    }
+
+    function redrawAfterImageDecode(image) {
+      if (typeof image.decode !== 'function') {
+        redrawAfterLayout();
+        return;
+      }
+
+      var decodePromise;
+      try {
+        decodePromise = image.decode();
+      } catch (error) {
+        redrawAfterLayout();
+        return;
+      }
+
+      if (decodePromise && typeof decodePromise.then === 'function') {
+        decodePromise.then(redrawAfterLayout, redrawAfterLayout);
+      } else {
+        redrawAfterLayout();
+      }
+    }
+
+    document.addEventListener('load', function (event) {
+      var image = event.target;
+      if (!image || image.tagName !== 'IMG' || !image.closest ||
+          !image.closest('.w-slider')) {
+        return;
+      }
+
+      redrawAfterImageDecode(image);
+    }, true);
+
+    window.addEventListener('load', redrawAfterLayout, { once: true });
+    if (document.readyState === 'complete') {
+      redrawAfterLayout();
+    }
+
+    if (document.fonts && document.fonts.ready &&
+        typeof document.fonts.ready.then === 'function') {
+      document.fonts.ready.then(redrawAfterLayout, redrawAfterLayout);
+    }
+
+    if (typeof window.ResizeObserver === 'function') {
+      var resizeObserver = new window.ResizeObserver(function () {
+        scheduleRedraw();
+      });
+
+      nativeSliders.forEach(function (nativeSlider) {
+        resizeObserver.observe(nativeSlider);
+        var mask = nativeSlider.querySelector('.w-slider-mask');
+        if (mask) {
+          resizeObserver.observe(mask);
+        }
+      });
+    } else {
+      window.addEventListener('resize', redrawAfterLayout);
+    }
+
+    document.querySelectorAll('.w-slider img').forEach(function (image) {
+      if (image.complete) {
+        redrawAfterImageDecode(image);
+      }
+    });
+
+    redrawAfterLayout();
+  }
+
+  var webflow = window.Webflow || [];
+  if (typeof webflow.push === 'function') {
+    webflow.push(initializeSliderRedraw);
+    window.Webflow = webflow;
+  }
+
   // Registra a navegação compartilhada e restaura a página ao voltar pelo bfcache.
   document.addEventListener('click', handleDocumentClick);
   window.addEventListener('pageshow', function (event) {

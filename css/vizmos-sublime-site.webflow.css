@@ -2736,6 +2736,16 @@ blockquote {
   background-color: var(--primary-color--black);
 }
 
+html[data-wf-page="6939db1e16c2b73313bb801c"] .image-toogle-block > .alternate-image,
+html[data-wf-page="6b1ac862f40c807600a6e011"] .image-toogle-block > .alternate-image {
+  display: none;
+}
+
+html[data-wf-page="6939db1e16c2b73313bb801c"] .image-toogle-block > .alternate-image._01,
+html[data-wf-page="6b1ac862f40c807600a6e011"] .image-toogle-block > .alternate-image._01 {
+  display: block;
+}
+
 .square-wrap {
   justify-content: center;
   align-items: center;
@@ -4668,6 +4678,29 @@ blockquote {
   height: 100%;
 }
 
+.project-grid-image-wrapper.project-slider-container {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.project-slider.swiper {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+}
+
+.project-slider .swiper-wrapper {
+  transition-timing-function: cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.project-slider .swiper-slide {
+  display: block;
+  text-align: center;
+  white-space: normal;
+}
+
 .slider_image_wrapper {
   height: 100%;
   max-height: 100%;
@@ -4683,10 +4716,66 @@ blockquote {
   object-fit: contain;
   height: 100%;
   max-height: 100%;
+  max-width: 100%;
 }
 
 .project-slider-nav {
   display: block;
+}
+
+.project-slider-nav.swiper-pagination {
+  top: auto;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  width: auto;
+  height: 40px;
+  margin: auto;
+  padding-top: 10px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.project-slider .swiper-pagination-bullet {
+  position: relative;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin: 0 3px 0.5em !important;
+  border-radius: 0;
+  background-color: rgba(34, 34, 34, 0.4);
+  opacity: 1;
+  vertical-align: middle;
+  transition: background-color 100ms, color 100ms;
+}
+
+.project-slider .swiper-pagination-bullet-active {
+  background-color: #222;
+}
+
+.project-slider .swiper-pagination-bullet:focus-visible {
+  outline: 2px solid #222;
+  outline-offset: 2px;
+}
+
+.project-slider .swiper-button-prev,
+.project-slider .swiper-button-next {
+  top: var(--_sizes---spacer--small);
+  z-index: 3;
+  margin-top: 0;
+  color: inherit;
+}
+
+.project-slider .swiper-button-prev::after,
+.project-slider .swiper-button-next::after {
+  display: none;
+}
+
+.project-slider .swiper-button-disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
 }
 
 .icon_hide {
