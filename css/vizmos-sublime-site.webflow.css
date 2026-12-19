@@ -8806,7 +8806,7 @@ html[data-wf-page="6b1ac862f40c807600a6e011"] .image-toogle-block > .alternate-i
 }
 
 #w-node-d0ba6df4-9820-08bd-9501-15ec3798528a-910db370 {
-  grid-area: span 1 / span 3 / span 1 / span 3;
+  grid-area: span 1 / span 4 / span 1 / span 4;
   place-self: center start;
 }
 
@@ -9643,7 +9643,7 @@ html[data-wf-page="6b1ac862f40c807600a6e011"] .image-toogle-block > .alternate-i
 }
 
 #w-node-d0ba6df4-9820-08bd-9501-15ec3798528a-83cc2ce5 {
-  grid-area: span 1 / span 3 / span 1 / span 3;
+  grid-area: span 1 / span 4 / span 1 / span 4;
   place-self: center start;
 }
 
@@ -10826,11 +10826,5 @@ html[data-wf-page="6b1ac862f40c807600a6e011"] .image-toogle-block > .alternate-i
   #w-node-_7694aa92-75b1-4b61-4d83-565c9994eed5-83cc2ce5 {
     grid-area: span 1 / span 2 / span 1 / span 2;
     place-self: stretch center;
-  }
-
-  #w-node-d0ba6df4-9820-08bd-9501-15ec3798528a-910db370,
-  #w-node-d0ba6df4-9820-08bd-9501-15ec3798528a-83cc2ce5 {
-    grid-area: span 1 / span 4 / span 1 / span 4;
-    place-self: center start;
   }
 }
