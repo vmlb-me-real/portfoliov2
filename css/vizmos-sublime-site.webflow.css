@@ -3098,6 +3098,13 @@ html[data-wf-page="6b1ac862f40c807600a6e011"] .image-toogle-block > .alternate-i
   position: relative;
 }
 
+.service-content-wrapper-static {
+  cursor: auto;
+  justify-content: space-between;
+  display: flex;
+  position: relative;
+}
+
 .service-number {
   width: 100%;
   color: var(--neutral-color--secondary-neutral);
