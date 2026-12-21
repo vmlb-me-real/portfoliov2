@@ -1,0 +1,49 @@
+/*
+  ESTILOS AUXILIARES DO TEMPLATE DE PROJETO (fora do Webflow)
+  -----------------------------------------------------------------------------
+  Este arquivo NÃO altera nem renomeia nenhuma classe existente do site.
+  Ele adiciona apenas classes extras ("ptpl-*") usadas no template
+  /drafts/project-template.html (e nos novos projetos criados a partir dele)
+  para controlar quantas colunas cada bloco ocupa e como ele se alinha no grid,
+  sem depender dos IDs únicos "w-node-..." gerados pelo Webflow.
+
+  Regras de grid valem a partir de 768px (tablet e desktop).
+  Em 767px ou menos (celular), o Webflow já transforma o conteúdo em coluna
+  vertical (flex) e esconde os espaçadores (.project-grid-fitter).
+*/
+
+/* Garante que qualquer quantidade de itens em "Key Challenges" estique igual */
+.project-challenges-grid > .div-flex-horizontal {
+  place-self: stretch stretch;
+}
+
+@media screen and (min-width: 768px) {
+  /* Quantas colunas o bloco ocupa no grid de 4 colunas */
+  .ptpl-span-1 { grid-column-end: span 1; }
+  .ptpl-span-2 { grid-column-end: span 2; }
+  .ptpl-span-3 { grid-column-end: span 3; }
+  .ptpl-span-4 { grid-column-end: span 4; }
+
+  /* Em qual coluna o bloco começa (opcional, para posicionamento manual) */
+  .ptpl-col-start-1 { grid-column-start: 1; }
+  .ptpl-col-start-2 { grid-column-start: 2; }
+  .ptpl-col-start-3 { grid-column-start: 3; }
+  .ptpl-col-start-4 { grid-column-start: 4; }
+
+  /* Alinhamento do bloco dentro da célula do grid */
+  .ptpl-place-start          { place-self: start; }
+  .ptpl-place-center         { place-self: center; }
+  .ptpl-place-stretch        { place-self: stretch stretch; }
+  .ptpl-place-stretch-center { place-self: stretch center; }
+  .ptpl-place-center-start   { place-self: center start; }
+  .ptpl-place-center-end     { place-self: center end; }
+  .ptpl-align-stretch        { align-self: stretch; }
+}
+
+/* Ajustes opcionais só para tablet (768px a 991px) */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .ptpl-tablet-span-1 { grid-column-end: span 1; }
+  .ptpl-tablet-span-2 { grid-column-end: span 2; }
+  .ptpl-tablet-span-3 { grid-column-end: span 3; }
+  .ptpl-tablet-span-4 { grid-column-end: span 4; }
+}
